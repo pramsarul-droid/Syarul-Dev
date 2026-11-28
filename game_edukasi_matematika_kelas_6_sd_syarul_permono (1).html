@@ -1,0 +1,3065 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petualangan Dunia Matematika Kelas 6 SD - Syarul Permono</title>
+    <!-- 100% INLINE CSS MANDIRI (ANTI LAYAR PUTIH & TANPA CDN EKSTERNAL) -->
+    <style>
+        :root {
+            --sky-top: #7dd3fc;
+            --sky-mid: #e0f2fe;
+            --sky-bot: #f0fdf4;
+            --ink-dark: #1e1b4b;
+            --ink-body: #334155;
+            --primary: #4f46e5;
+            --primary-dark: #312e81;
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --radius-xl: 28px;
+            --radius-lg: 20px;
+            --radius-md: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Roboto, 'Trebuchet MS', Arial, sans-serif;
+            color: var(--ink-body);
+            background:
+                radial-gradient(circle at 12% 18%, rgba(165, 180, 252, 0.45) 0%, transparent 42%),
+                radial-gradient(circle at 88% 24%, rgba(125, 211, 252, 0.55) 0%, transparent 45%),
+                radial-gradient(circle at 78% 82%, rgba(167, 243, 208, 0.5) 0%, transparent 48%),
+                linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 36%, var(--sky-bot) 100%);
+            overflow-x: hidden;
+            line-height: 1.5;
+        }
+
+        /* Indikator Progres Geser (Top Scroll Progress Bar Pelangi) */
+        .scroll-progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 5px;
+            background: linear-gradient(90deg, #f43f5e, #facc15, #34d399, #38bdf8, #818cf8);
+            z-index: 9999;
+            border-radius: 0 999px 999px 0;
+            box-shadow: 0 2px 10px rgba(79, 70, 229, 0.45);
+            transition: width 0.08s ease-out;
+            pointer-events: none;
+        }
+
+        /* Ornamen Langit & Gelembung Parallax Ramah Anak SD */
+        .sky-decor {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .sun-orb {
+            position: absolute;
+            top: 20px;
+            right: 24px;
+            width: 78px;
+            height: 78px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #fef9c3 25%, #facc15 78%);
+            box-shadow: 0 0 42px rgba(250, 204, 21, 0.78), inset -6px -6px 14px rgba(234, 88, 12, 0.25);
+            will-change: transform;
+        }
+
+        .parallax-bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.85), rgba(186, 230, 253, 0.22));
+            border: 2px solid rgba(255, 255, 255, 0.65);
+            box-shadow: inset 0 4px 10px rgba(255, 255, 255, 0.8);
+            will-change: transform;
+        }
+        .bubble-a { width: 90px; height: 90px; top: 22%; left: 4%; }
+        .bubble-b { width: 64px; height: 64px; top: 54%; right: 6%; }
+        .bubble-c { width: 110px; height: 110px; top: 75%; left: 8%; }
+
+        .cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.82);
+            border-radius: 999px;
+            box-shadow: 0 8px 18px rgba(14, 116, 144, 0.08);
+        }
+        .cloud-1 { width: 150px; height: 42px; top: 75px; left: -170px; animation: cloudDrift 48s linear infinite; }
+        .cloud-2 { width: 190px; height: 48px; top: 185px; left: -210px; animation: cloudDrift 62s linear infinite 12s; }
+
+        .hill-bottom {
+            position: fixed;
+            bottom: -35px;
+            left: -10%;
+            width: 120%;
+            height: 95px;
+            background: linear-gradient(180deg, #86efac 0%, #4ade80 100%);
+            border-top: 4px solid #22c55e;
+            border-radius: 50% 50% 0 0;
+            z-index: 0;
+            pointer-events: none;
+            box-shadow: inset 0 8px 16px rgba(255, 255, 255, 0.55);
+        }
+
+        @keyframes cloudDrift {
+            from { transform: translateX(0); }
+            to { transform: translateX(calc(100vw + 340px)); }
+        }
+
+        /* =========================================================
+           ANIMASI SAAT MENGGESER HALAMAN (SCROLL-REVEAL VARIATIONS)
+           ========================================================= */
+        .reveal-on-scroll {
+            opacity: 0;
+            will-change: transform, opacity;
+            transition:
+                opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.7s cubic-bezier(0.34, 1.42, 0.64, 1);
+        }
+        .reveal-up { transform: translateY(34px) scale(0.97); }
+        .reveal-left { transform: translateX(-36px) rotate(-1deg); }
+        .reveal-right { transform: translateX(36px) rotate(1deg); }
+        .reveal-zoom { transform: scale(0.89) translateY(16px); }
+
+        .reveal-on-scroll.is-visible {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+        }
+
+        /* Kontainer Utama & Login Terpisah Penuh */
+        .app-shell {
+            position: relative;
+            z-index: 1;
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 14px 14px 75px 14px;
+        }
+
+        .login-screen-shell {
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 20px 14px 75px 14px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .login-hero-banner {
+            background: linear-gradient(135deg, #4f46e5 0%, #0284c7 60%, #0ea5e9 100%);
+            color: #ffffff;
+            border-radius: var(--radius-xl);
+            border: 3px solid rgba(255, 255, 255, 0.72);
+            padding: 22px;
+            margin-bottom: 18px;
+            text-align: center;
+            box-shadow:
+                0 14px 28px rgba(30, 58, 138, 0.25),
+                inset 0 6px 14px rgba(255, 255, 255, 0.34),
+                inset 0 -8px 16px rgba(30, 27, 75, 0.35);
+        }
+
+        /* Kartu Permainan Claymorphism + Frosted Glassmorphism */
+        .game-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-radius: var(--radius-xl);
+            border: 2.5px solid rgba(255, 255, 255, 0.88);
+            box-shadow:
+                0 14px 30px rgba(14, 116, 144, 0.12),
+                inset 0 5px 12px rgba(255, 255, 255, 0.92),
+                inset 0 -6px 12px rgba(186, 230, 253, 0.45);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        /* =========================================================
+           TOMBOL GAME 3D BERWARNA CERAH (TIDAK PUTIH POLOS) + SHIMMER
+           ========================================================= */
+        .btn-toy {
+            position: relative;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-family: inherit;
+            font-weight: 900;
+            border-radius: var(--radius-md);
+            padding: 11px 16px;
+            cursor: pointer;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            border-bottom-width: 5px;
+            box-shadow: 0 6px 14px rgba(15, 23, 42, 0.14), inset 0 3px 6px rgba(255, 255, 255, 0.38);
+            transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.15s ease, box-shadow 0.15s ease;
+            text-decoration: none;
+            font-size: 0.92rem;
+            user-select: none;
+        }
+        .btn-toy::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 65%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.48), transparent);
+            transform: skewX(-22deg);
+            transition: left 0.55s ease;
+            pointer-events: none;
+        }
+        .btn-toy:hover::after { left: 140%; }
+        .btn-toy:hover { filter: brightness(1.05); transform: translateY(-2px); }
+        .btn-toy:active {
+            transform: translateY(3px) scale(0.98);
+            border-bottom-width: 2px;
+        }
+
+        /* Gradasi Tombol Aksi Utama Oranye-Emas Menyala (#FF6B35 -> #F59E0B) */
+        .btn-fire-gold {
+            background: linear-gradient(135deg, #FF6B35 0%, #F59E0B 100%);
+            color: #ffffff;
+            border-color: #fde68a;
+            border-bottom-color: #b45309;
+            text-shadow: 0 2px 4px rgba(124, 45, 18, 0.45);
+            box-shadow: 0 8px 20px rgba(245, 158, 11, 0.42), inset 0 3px 8px rgba(255, 255, 255, 0.45);
+        }
+
+        .btn-indigo {
+            background: linear-gradient(135deg, #6366f1 0%, #4338ca 100%);
+            color: #ffffff;
+            border-color: #a5b4fc;
+            border-bottom-color: #312e81;
+        }
+
+        .btn-amber {
+            background: linear-gradient(135deg, #fde047 0%, #f59e0b 100%);
+            color: #451a03;
+            border-color: #fef9c3;
+            border-bottom-color: #b45309;
+        }
+
+        .btn-emerald {
+            background: linear-gradient(135deg, #34d399 0%, #059669 100%);
+            color: #ffffff;
+            border-color: #a7f3d0;
+            border-bottom-color: #065f46;
+            text-shadow: 0 1px 3px rgba(6, 78, 59, 0.35);
+        }
+
+        .btn-rose {
+            background: linear-gradient(135deg, #fb7185 0%, #e11d48 100%);
+            color: #ffffff;
+            border-color: #fecdd3;
+            border-bottom-color: #9f1239;
+        }
+
+        .btn-sky {
+            background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+            color: #ffffff;
+            border-color: #bae6fd;
+            border-bottom-color: #075985;
+        }
+
+        .btn-violet {
+            background: linear-gradient(135deg, #c084fc 0%, #7c3aed 100%);
+            color: #ffffff;
+            border-color: #e9d5ff;
+            border-bottom-color: #4c1d95;
+        }
+
+        /* Header Non-Sticky (Ikut tergulir ke atas saat scroll) */
+        .main-header {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: var(--radius-xl);
+            border: 3px solid rgba(255, 255, 255, 0.95);
+            box-shadow:
+                0 12px 28px rgba(2, 132, 199, 0.14),
+                inset 0 5px 12px rgba(255, 255, 255, 0.95),
+                inset 0 -6px 12px rgba(125, 211, 252, 0.45);
+            padding: 18px;
+            margin-bottom: 20px;
+        }
+
+        .header-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .brand-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+            min-width: 240px;
+        }
+
+        /* Logo Brand Interaktif yang Bisa Diklik untuk Unggah Foto/Logo */
+        .brand-logo-btn {
+            position: relative;
+            width: 64px;
+            height: 64px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #38bdf8, #4f46e5);
+            border: 3px solid #fef08a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 0 #312e81;
+            flex-shrink: 0;
+            cursor: pointer;
+            overflow: hidden;
+            transition: transform 0.18s ease;
+        }
+        .brand-logo-btn:hover { transform: scale(1.06); }
+        .brand-logo-btn img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .logo-cam-badge {
+            position: absolute;
+            bottom: 2px;
+            right: 2px;
+            background: #facc15;
+            color: #451a03;
+            font-size: 0.65rem;
+            font-weight: 900;
+            padding: 1px 5px;
+            border-radius: 999px;
+            border: 1.5px solid #92400e;
+        }
+
+        .brand-title {
+            font-size: 1.35rem;
+            font-weight: 900;
+            color: var(--ink-dark);
+            line-height: 1.2;
+        }
+
+        .badge-pill {
+            display: inline-block;
+            background: linear-gradient(135deg, #fde047, #facc15);
+            color: #451a03;
+            font-weight: 900;
+            font-size: 0.78rem;
+            padding: 3px 12px;
+            border-radius: 999px;
+            border: 2px solid #eab308;
+            margin: 4px 0;
+        }
+
+        .creator-meta {
+            font-size: 0.82rem;
+            color: #475569;
+            font-weight: 700;
+            margin-top: 2px;
+        }
+        .creator-meta strong { color: #4338ca; }
+
+        /* Grid Info Siswa & Tanggal */
+        .status-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin-top: 14px;
+        }
+        @media (min-width: 720px) {
+            .status-grid { grid-template-columns: 1.15fr 0.85fr; }
+        }
+
+        .student-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: linear-gradient(135deg, #fef9c3 0%, #fde68a 100%);
+            border: 2.5px solid #f59e0b;
+            border-radius: var(--radius-lg);
+            padding: 10px 14px;
+        }
+
+        .student-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .avatar-circle {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 2.5px solid #f59e0b;
+            padding: 2px;
+            flex-shrink: 0;
+        }
+
+        .date-banner {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+            border: 2.5px solid #38bdf8;
+            border-radius: var(--radius-lg);
+            padding: 10px 14px;
+        }
+
+        .cal-icon-box {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #0284c7, #1d4ed8);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* Navigasi 4 Tab Utama */
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 2px dashed #bae6fd;
+        }
+        @media (min-width: 768px) {
+            .nav-grid { grid-template-columns: repeat(4, 1fr); }
+        }
+
+        .nav-tab {
+            width: 100%;
+            padding: 12px 10px;
+            font-size: 0.88rem;
+            text-align: center;
+        }
+        .nav-tab.active {
+            background: linear-gradient(135deg, #FF6B35 0%, #F59E0B 100%);
+            color: #ffffff;
+            border-color: #fef08a;
+            border-bottom-color: #b45309;
+            transform: translateY(-2px);
+        }
+
+        /* Utilitas Tampilan Section */
+        .hidden-panel { display: none !important; }
+
+        /* Hero Section */
+        .hero-box {
+            background: linear-gradient(135deg, #4f46e5 0%, #0284c7 65%, #06b6d4 100%);
+            color: #ffffff;
+            border-radius: var(--radius-xl);
+            border: 3px solid rgba(255, 255, 255, 0.72);
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow:
+                0 14px 28px rgba(30, 58, 138, 0.24),
+                inset 0 6px 14px rgba(255, 255, 255, 0.35),
+                inset 0 -8px 18px rgba(30, 27, 75, 0.35);
+        }
+        .hero-box h2 {
+            font-size: 1.5rem;
+            font-weight: 900;
+            margin-bottom: 8px;
+            color: #fef08a;
+        }
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        /* Grid 5 Pulau Materi */
+        .island-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+        @media (min-width: 640px) {
+            .island-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (min-width: 960px) {
+            .island-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        .island-card {
+            background: rgba(255, 255, 255, 0.94);
+            border-radius: var(--radius-lg);
+            border: 2.5px solid rgba(255, 255, 255, 0.95);
+            border-bottom: 6px solid #7dd3fc;
+            box-shadow:
+                0 10px 20px rgba(14, 116, 144, 0.1),
+                inset 0 4px 10px rgba(255, 255, 255, 0.95),
+                inset 0 -4px 8px rgba(224, 242, 254, 0.7);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+            cursor: pointer;
+            transform-style: preserve-3d;
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .island-card:hover {
+            transform: translateY(-5px) scale(1.015);
+            border-bottom-color: #f59e0b;
+            box-shadow: 0 16px 28px rgba(79, 70, 229, 0.18), inset 0 4px 10px rgba(255, 255, 255, 0.95);
+        }
+
+        .island-icon-wrap {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            background: #f0f9ff;
+            border: 2px solid #bae6fd;
+            padding: 6px;
+            flex-shrink: 0;
+        }
+
+        /* Modul Detail & Simulasi */
+        .module-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .info-callout {
+            background: #f0f9ff;
+            border-left: 5px solid #0284c7;
+            border-radius: 14px;
+            padding: 14px;
+            margin: 12px 0;
+        }
+
+        .command-box {
+            background: #fefce8;
+            border: 2px dashed #eab308;
+            border-radius: 16px;
+            padding: 14px;
+            margin: 12px 0;
+        }
+
+        .command-list {
+            margin-left: 18px;
+            margin-top: 8px;
+            font-size: 0.92rem;
+        }
+        .command-list li { margin-bottom: 6px; }
+
+        .source-box {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 10px 14px;
+            font-size: 0.84rem;
+            color: #475569;
+            margin-top: 12px;
+        }
+
+        /* Area Simulasi Canvas */
+        .sim-stage {
+            background: #f8fafc;
+            border: 3px solid #cbd5e1;
+            border-radius: 18px;
+            padding: 14px;
+            margin-top: 12px;
+        }
+        .canvas-wrapper {
+            width: 100%;
+            height: 255px;
+            background: #ffffff;
+            border-radius: 14px;
+            border: 2px solid #94a3b8;
+            overflow: hidden;
+            position: relative;
+        }
+        .canvas-wrapper canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+        .sim-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            margin-top: 12px;
+        }
+        .slider-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            background: #ffffff;
+            border: 2px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 8px 12px;
+            flex: 1;
+            min-width: 160px;
+        }
+        .slider-group input[type="range"] {
+            width: 100%;
+            accent-color: #4f46e5;
+            height: 26px;
+        }
+
+        /* Kuis Adaptif 25 Soal */
+        .quiz-status-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            background: #eef2ff;
+            border: 2px solid #c7d2fe;
+            border-radius: 16px;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 12px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #34d399, #4f46e5);
+            width: 4%;
+            transition: width 0.3s ease;
+        }
+
+        .option-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin: 14px 0;
+        }
+        @media (min-width: 640px) {
+            .option-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        .option-btn {
+            width: 100%;
+            text-align: left;
+            justify-content: flex-start;
+            background: linear-gradient(135deg, #f8fafc 0%, #e0f2fe 100%);
+            border: 2.5px solid #7dd3fc;
+            border-bottom-width: 5px;
+            color: #1e1b4b;
+            padding: 13px 15px;
+            font-size: 0.96rem;
+        }
+        .option-btn.selected {
+            background: linear-gradient(135deg, #c7d2fe 0%, #818cf8 100%);
+            border-color: #4f46e5;
+            color: #ffffff;
+        }
+        .option-btn.correct {
+            background: linear-gradient(135deg, #34d399 0%, #059669 100%);
+            border-color: #065f46;
+            color: #ffffff;
+        }
+        .option-btn.wrong {
+            background: linear-gradient(135deg, #fb7185 0%, #e11d48 100%);
+            border-color: #9f1239;
+            color: #ffffff;
+        }
+
+        .hint-panel {
+            background: #fef9c3;
+            border: 2px solid #facc15;
+            border-radius: 14px;
+            padding: 12px 14px;
+            margin-top: 10px;
+            color: #713f12;
+            font-weight: 700;
+        }
+
+        .feedback-panel {
+            border-radius: 16px;
+            padding: 14px;
+            margin-top: 14px;
+            border: 2.5px solid;
+        }
+        .feedback-correct {
+            background: #ecfdf5;
+            border-color: #10b981;
+            color: #064e3b;
+        }
+        .feedback-wrong {
+            background: #fff1f2;
+            border-color: #f43f5e;
+            color: #881337;
+        }
+
+        /* Papan Juara / Leaderboard */
+        .podium-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+        @media (min-width: 680px) {
+            .podium-grid { grid-template-columns: repeat(3, 1fr); align-items: end; }
+        }
+
+        .podium-card {
+            background: #ffffff;
+            border-radius: 20px;
+            border: 3px solid #cbd5e1;
+            padding: 16px;
+            text-align: center;
+        }
+        .podium-1 { border-color: #f59e0b; background: linear-gradient(180deg, #fef3c7 0%, #ffffff 100%); }
+        .podium-2 { border-color: #94a3b8; background: linear-gradient(180deg, #f1f5f9 0%, #ffffff 100%); }
+        .podium-3 { border-color: #fb923c; background: linear-gradient(180deg, #ffedd5 0%, #ffffff 100%); }
+
+        .rank-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+        .rank-table th {
+            text-align: left;
+            padding: 10px 8px;
+            background: #e0f2fe;
+            color: #0c4a6e;
+            font-weight: 900;
+        }
+        .rank-table td {
+            padding: 10px 8px;
+            border-bottom: 1.5px solid #e2e8f0;
+            font-weight: 700;
+        }
+        .row-me { background: #fef9c3; }
+
+        /* Form Login Siswa & Editor Identitas */
+        .login-card-inline {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 3px solid rgba(255, 255, 255, 0.95);
+            border-radius: var(--radius-xl);
+            padding: 22px;
+            box-shadow:
+                0 16px 34px rgba(79, 70, 229, 0.16),
+                inset 0 6px 14px rgba(255, 255, 255, 0.95),
+                inset 0 -8px 14px rgba(199, 210, 254, 0.45);
+        }
+
+        .editor-drawer {
+            background: linear-gradient(135deg, #eef2ff 0%, #e0f2fe 100%);
+            border: 2.5px solid #818cf8;
+            border-radius: 20px;
+            padding: 16px;
+            margin-top: 14px;
+            text-align: left;
+            color: #1e1b4b;
+        }
+
+        .avatar-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin: 10px 0 14px 0;
+        }
+        @media (min-width: 640px) {
+            .avatar-grid { grid-template-columns: repeat(6, 1fr); }
+        }
+        .avatar-choice {
+            background: rgba(255, 255, 255, 0.94);
+            border: 2.5px solid #cbd5e1;
+            border-bottom-width: 5px;
+            border-radius: 20px;
+            padding: 10px 6px;
+            text-align: center;
+            cursor: pointer;
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: #1e1b4b;
+            box-shadow: 0 6px 12px rgba(15, 23, 42, 0.06), inset 0 3px 6px rgba(255, 255, 255, 0.9);
+            transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.15s ease, background 0.15s ease;
+        }
+        .avatar-choice:hover {
+            transform: translateY(-4px) scale(1.03);
+            border-color: #818cf8;
+        }
+        .avatar-choice.active {
+            border-color: #f59e0b;
+            background: linear-gradient(180deg, #fef9c3 0%, #fde68a 100%);
+            box-shadow: 0 0 0 2px #facc15;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        @media (min-width: 600px) {
+            .form-row { grid-template-columns: 1.5fr 1fr; }
+        }
+        .editor-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        @media (min-width: 600px) {
+            .editor-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        .text-input, .select-input {
+            width: 100%;
+            padding: 11px 13px;
+            border-radius: 14px;
+            border: 2.5px solid #93c5fd;
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: #1e1b4b;
+            background: #ffffff;
+        }
+
+        .quick-accounts {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        /* Konfeti Bintang */
+        .confetti-piece {
+            position: fixed;
+            width: 11px;
+            height: 11px;
+            top: -12px;
+            z-index: 9999;
+            pointer-events: none;
+            border-radius: 3px;
+            animation: confettiDrop 2.4s ease-out forwards;
+        }
+        @keyframes confettiDrop {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- INPUT FILE TERSEMBUNYI UNTUK UNGGAH LOGO BRAND DARI GALERI/PERANGKAT -->
+    <input type="file" id="brandLogoFileInput" accept="image/*" style="display:none;" onchange="handleBrandLogoUpload(event)">
+
+    <!-- TOP SCROLL PROGRESS BAR PELANGI -->
+    <div id="scrollProgressBar" class="scroll-progress-bar" aria-hidden="true"></div>
+
+    <!-- ORNAMEN LANGIT & BUKIT PARALLAX RAMAH ANAK -->
+    <div class="sky-decor" aria-hidden="true">
+        <div id="parallaxSun" class="sun-orb"></div>
+        <div id="parallaxBubbleA" class="parallax-bubble bubble-a"></div>
+        <div id="parallaxBubbleB" class="parallax-bubble bubble-b"></div>
+        <div id="parallaxBubbleC" class="parallax-bubble bubble-c"></div>
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+    </div>
+    <div class="hill-bottom" aria-hidden="true"></div>
+
+    <!-- =========================================================
+         HALAMAN 1: GERBANG LOGIN SISWA TERPISAH PENUH (#login-screen)
+         ========================================================= -->
+    <div id="login-screen" class="login-screen-shell">
+        <div class="login-hero-banner">
+            <!-- Logo Brand Dapat Diklik Langsung untuk Unggah Foto/Logo -->
+            <button type="button" class="brand-logo-btn" style="margin:0 auto 10px auto; width:72px; height:72px;" onclick="triggerLogoUpload()" title="Klik untuk mengganti logo dari file perangkat">
+                <div id="loginBrandLogoView" style="width:100%; height:100%; display:flex; align-items:center; justify-content:center;"></div>
+                <span class="logo-cam-badge">📷</span>
+            </button>
+
+            <div><span class="badge-pill">Kelas 6 SD • Kurikulum Merdeka</span></div>
+            <h1 style="font-size:1.55rem; font-weight:900; color:#fef08a; margin-top:4px; line-height:1.25;">
+                Petualangan Dunia Matematika
+            </h1>
+            <p id="loginCreatorDisplay" style="font-size:0.84rem; color:#e0f2fe; font-weight:700; margin-top:6px;">
+                Karya: <strong style="color:#ffffff;">SYARUL PERMONO</strong> • NIM: <strong style="color:#ffffff;">2683207054</strong> • Kelas <strong style="color:#ffffff;">B</strong> • Prodi Pendidikan Informatika (Semester 1)
+            </p>
+
+            <div style="margin-top:10px; display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:8px;">
+                <div style="display:inline-flex; align-items:center; gap:8px; background:rgba(15,23,42,0.3); padding:6px 14px; border-radius:999px; font-size:0.82rem; font-weight:800;">
+                    <span>📅 <span id="loginDateText">Memuat Tanggal...</span></span>
+                    <span>•</span>
+                    <span>⏰ <span id="loginTimeText">00:00:00 WIB</span></span>
+                </div>
+                <button type="button" class="btn-toy btn-amber" style="padding:6px 12px; font-size:0.76rem;" onclick="toggleIdentityEditor('login')">
+                    ✏️ Edit Identitas &amp; Logo
+                </button>
+            </div>
+
+            <!-- Panel Edit Identitas & Logo (Halaman Login) -->
+            <div id="identityEditorLogin" class="editor-drawer hidden-panel">
+                <div style="font-weight:900; font-size:0.95rem; color:#1e1b4b; margin-bottom:4px;">✏️ Ubah Identitas Penyusun &amp; Logo Aplikasi</div>
+                <p style="font-size:0.78rem; color:#475569; font-weight:700;">Perubahan otomatis tersimpan permanen di perangkat Anda.</p>
+                <div class="editor-grid">
+                    <div>
+                        <label style="font-size:0.76rem; font-weight:900;">Nama Pembuat / Karya:</label>
+                        <input type="text" id="editNameLogin" class="text-input" placeholder="SYARUL PERMONO">
+                    </div>
+                    <div>
+                        <label style="font-size:0.76rem; font-weight:900;">NIM:</label>
+                        <input type="text" id="editNimLogin" class="text-input" placeholder="2683207054">
+                    </div>
+                    <div>
+                        <label style="font-size:0.76rem; font-weight:900;">Kelas:</label>
+                        <input type="text" id="editClassLogin" class="text-input" placeholder="B">
+                    </div>
+                    <div>
+                        <label style="font-size:0.76rem; font-weight:900;">Program Studi (Prodi):</label>
+                        <input type="text" id="editProdiLogin" class="text-input" placeholder="Pendidikan Informatika">
+                    </div>
+                    <div>
+                        <label style="font-size:0.76rem; font-weight:900;">Semester:</label>
+                        <input type="text" id="editSemLogin" class="text-input" placeholder="1">
+                    </div>
+                    <div style="display:flex; align-items:flex-end; gap:6px;">
+                        <button type="button" class="btn-toy btn-sky" style="flex:1; padding:10px; font-size:0.8rem;" onclick="triggerLogoUpload()">🖼️ Ganti Logo File</button>
+                        <button type="button" class="btn-toy btn-rose" style="padding:10px; font-size:0.8rem;" onclick="resetBrandLogo()">🔄 Reset Logo</button>
+                    </div>
+                </div>
+                <div style="display:flex; gap:8px; margin-top:12px;">
+                    <button type="button" class="btn-toy btn-emerald" style="flex:1;" onclick="saveIdentityChanges('login')">💾 Simpan Perubahan</button>
+                    <button type="button" class="btn-toy btn-violet" onclick="toggleIdentityEditor('login')">Tutup</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="studentLoginSection" class="login-card-inline">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+                <h2 style="font-size:1.18rem; font-weight:900; color:#1e1b4b;">
+                    🎒 Gerbang Masuk Petualang
+                </h2>
+                <button type="button" class="btn-toy btn-amber" style="padding:6px 12px; font-size:0.78rem;" onclick="speakLoginGuide()">
+                    🔊 Panduan Login
+                </button>
+            </div>
+            <p style="font-size:0.88rem; color:#475569; font-weight:700;">
+                Pilih karakter jagoanmu, masukkan nama panggilan dan kelas, lalu tekan tombol <strong>Mulai Petualangan Belajar</strong>:
+            </p>
+
+            <div id="avatarPickerGrid" class="avatar-grid"></div>
+
+            <form onsubmit="handleStudentLogin(event)">
+                <div class="form-row">
+                    <div>
+                        <label for="studentNameInput" style="display:block; font-size:0.82rem; font-weight:900; color:#1e1b4b; margin-bottom:4px;">Nama Panggilan Siswa:</label>
+                        <input type="text" id="studentNameInput" class="text-input" placeholder="Ketik namamu (Contoh: Siti, Raka)..." maxlength="24" required>
+                    </div>
+                    <div>
+                        <label for="studentClassInput" style="display:block; font-size:0.82rem; font-weight:900; color:#1e1b4b; margin-bottom:4px;">Pilih Kelas:</label>
+                        <select id="studentClassInput" class="select-input">
+                            <option value="Kelas 6A">Kelas 6A</option>
+                            <option value="Kelas 6B">Kelas 6B</option>
+                            <option value="Kelas 6C">Kelas 6C</option>
+                            <option value="Kelas 6D">Kelas 6D</option>
+                        </select>
+                    </div>
+                </div>
+                <p id="loginFeedbackMsg" style="font-size:0.84rem; font-weight:800; color:#be123c; margin-bottom:10px;"></p>
+                <!-- Tombol Utama Gradasi Oranye-Emas 3D Menyala (#FF6B35 ke #F59E0B) -->
+                <button type="submit" class="btn-toy btn-fire-gold" style="width:100%; font-size:1.06rem; padding:14px;">
+                    🚀 Mulai Petualangan Belajar
+                </button>
+            </form>
+
+            <!-- Daftar Akun Siswa Tersimpan di Perangkat -->
+            <div id="savedAccountsWrapper" style="margin-top:16px; padding-top:12px; border-top:2px dashed #bae6fd;">
+                <div style="font-size:0.82rem; font-weight:900; color:#0c4a6e;">⚡ Masuk Cepat (Klik Akun Siswa Tersimpan):</div>
+                <div id="savedAccountsList" class="quick-accounts"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         HALAMAN 2: DUNIA BELAJAR & GAME (#main-app)
+         ========================================================= -->
+    <div id="main-app" class="app-shell hidden-panel">
+
+        <!-- HEADER NON-STICKY (IKUT TERGULIR KE ATAS AGAR TIDAK MENUTUPI LAYAR) -->
+        <header class="main-header">
+            <div class="header-top">
+                <div class="brand-row">
+                    <!-- Logo Brand Dapat Diklik Langsung untuk Unggah File Gambar -->
+                    <button type="button" class="brand-logo-btn" onclick="triggerLogoUpload()" title="Klik untuk mengganti logo dari file perangkat">
+                        <div id="headerBrandLogoView" style="width:100%; height:100%; display:flex; align-items:center; justify-content:center;"></div>
+                        <span class="logo-cam-badge">📷</span>
+                    </button>
+                    <div>
+                        <h1 class="brand-title">Petualangan Dunia Matematika</h1>
+                        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+                            <span class="badge-pill">Kelas 6 SD • Kurikulum Merdeka</span>
+                            <button type="button" class="btn-toy btn-violet" style="padding:3px 10px; font-size:0.74rem; border-bottom-width:3px;" onclick="toggleIdentityEditor('main')">
+                                ✏️ Edit Identitas
+                            </button>
+                        </div>
+                        <p id="headerCreatorDisplay" class="creator-meta">
+                            Karya: <strong>SYARUL PERMONO</strong> • NIM: <strong>2683207054</strong> • Kelas <strong>B</strong> • Prodi Pendidikan Informatika (Semester 1)
+                        </p>
+                    </div>
+                </div>
+
+                <button type="button" id="btnToggleVoice" class="btn-toy btn-amber" onclick="toggleAudioSystem()" title="Aktifkan/Matikan Suara Pemandu">
+                    <span id="voiceIconText">🔊 Suara Aktif</span>
+                </button>
+            </div>
+
+            <!-- Panel Edit Identitas & Logo (Header Utama) -->
+            <div id="identityEditorMain" class="editor-drawer hidden-panel">
+                <div style="font-weight:900; font-size:0.95rem; color:#1e1b4b; margin-bottom:4px;">✏️ Edit Identitas Penyusun &amp; Logo Brand</div>
+                <div class="editor-grid">
+                    <div>
+                        <label style="font-size:0.76rem; font-weight:900;">Nama Pembuat / Karya:</label>
+                        <input type="text" id="editNameMain" class="text-input">
+                    </div>
+                    <div>
+                        <label style="font-size:0.76rem; font-weight:900;">NIM:</label>
+                        <input type="text" id="editNimMain" class="text-input">
+                    </div>
+                    <div>
+                        <label style="font-size:0.76rem; font-weight:900;">Kelas:</label>
+                        <input type="text" id="editClassMain" class="text-input">
+                    </div>
+                    <div>
+                        <label style="font-size:0.76rem; font-weight:900;">Program Studi (Prodi):</label>
+                        <input type="text" id="editProdiMain" class="text-input">
+                    </div>
+                    <div>
+                        <label style="font-size:0.76rem; font-weight:900;">Semester:</label>
+                        <input type="text" id="editSemMain" class="text-input">
+                    </div>
+                    <div style="display:flex; align-items:flex-end; gap:6px;">
+                        <button type="button" class="btn-toy btn-sky" style="flex:1; padding:10px; font-size:0.8rem;" onclick="triggerLogoUpload()">🖼️ Ganti Logo File</button>
+                        <button type="button" class="btn-toy btn-rose" style="padding:10px; font-size:0.8rem;" onclick="resetBrandLogo()">🔄 Reset Logo</button>
+                    </div>
+                </div>
+                <div style="display:flex; gap:8px; margin-top:12px;">
+                    <button type="button" class="btn-toy btn-emerald" style="flex:1;" onclick="saveIdentityChanges('main')">💾 Simpan Perubahan</button>
+                    <button type="button" class="btn-toy btn-violet" onclick="toggleIdentityEditor('main')">Tutup</button>
+                </div>
+            </div>
+
+            <!-- Baris Profil Siswa Aktif & Kalender Real-Time Otomatis -->
+            <div class="status-grid">
+                <div class="student-banner">
+                    <div class="student-info">
+                        <div id="headerStudentAvatar" class="avatar-circle"></div>
+                        <div style="min-width:0;">
+                            <div style="font-weight:900; color:#1e1b4b; font-size:0.98rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                                <span id="headerStudentName">Petualang Cilik</span>
+                                <span id="headerStudentClass" style="background:#f59e0b; color:#fff; padding:2px 8px; border-radius:999px; font-size:0.75rem; margin-left:4px;">Kelas 6A</span>
+                            </div>
+                            <div style="font-size:0.82rem; font-weight:800; color:#92400e;">
+                                👑 Rekor Tertinggi: <span id="headerStudentHighScore">0</span> Poin
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-toy btn-rose" style="padding:8px 12px; font-size:0.82rem;" onclick="logoutStudentScreen()">
+                        🚪 Keluar / Ganti
+                    </button>
+                </div>
+
+                <div class="date-banner">
+                    <div class="cal-icon-box" aria-hidden="true">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
+                    </div>
+                    <div>
+                        <div id="liveDateText" style="font-weight:900; color:#0c4a6e; font-size:0.92rem;">Memuat Tanggal Hari Ini...</div>
+                        <div id="liveTimeText" style="font-weight:800; color:#0369a1; font-size:0.84rem;">00:00:00 WIB</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigasi 4 Tab Utama -->
+            <nav class="nav-grid" aria-label="Menu Utama">
+                <button type="button" id="tab-home" class="btn-toy btn-sky nav-tab active" onclick="switchMainTab('home')">
+                    🏠 Beranda Peta
+                </button>
+                <button type="button" id="tab-materi" class="btn-toy btn-sky nav-tab" onclick="switchMainTab('materi')">
+                    🗺️ 5 Pulau Materi
+                </button>
+                <button type="button" id="tab-kuis" class="btn-toy btn-sky nav-tab" onclick="switchMainTab('kuis')">
+                    🎯 Kuis 25 Soal
+                </button>
+                <button type="button" id="tab-juara" class="btn-toy btn-sky nav-tab" onclick="switchMainTab('juara')">
+                    🏆 Papan Juara
+                </button>
+            </nav>
+        </header>
+
+        <!-- =========================================================
+             TAB 1: BERANDA PETA 5 PULAU MATERI
+             ========================================================= -->
+        <section id="panel-home">
+
+            <!-- Hero Sambutan -->
+            <div class="hero-box">
+                <h2>Halo, <span id="heroStudentGreeting">Petualang Cilik (Kelas 6A)</span>! 🚀</h2>
+                <p style="font-size:0.96rem; line-height:1.55;">
+                    Ayo taklukkan <strong>5 Pulau Materi Matematika Kelas 6 SD</strong> lengkap dengan <strong>simulasi animasi interaktif</strong>, <strong>suara pemandu Bahasa Indonesia</strong>, serta tantangan <strong>Kuis Adaptif 25 Soal</strong> yang menyesuaikan tingkat kesulitan secara otomatis!
+                </p>
+                <div class="hero-actions">
+                    <button type="button" class="btn-toy btn-amber" onclick="speakWelcomeGuide()">
+                        🔊 Dengarkan Panduan Suara
+                    </button>
+                    <button type="button" class="btn-toy btn-fire-gold" onclick="switchMainTab('materi')">
+                        🗺️ Mulai Belajar &amp; Simulasi
+                    </button>
+                    <button type="button" class="btn-toy btn-emerald" onclick="switchMainTab('kuis')">
+                        🎯 Tantangan Kuis 25 Soal
+                    </button>
+                </div>
+            </div>
+
+            <!-- Peta 5 Pulau Materi -->
+            <div class="game-card">
+                <h3 style="font-size:1.2rem; font-weight:900; color:#1e1b4b; margin-bottom:4px;">
+                    🏝️ Pilih Pulau Petualangan Matematika Kelas 6 SD
+                </h3>
+                <p style="font-size:0.88rem; color:#475569; font-weight:700; margin-bottom:14px;">
+                    Klik salah satu pulau di bawah ini untuk membaca materi, melihat sumber buku resmi, dan memainkan simulasi animasinya:
+                </p>
+
+                <div id="homeIslandsContainer" class="island-grid">
+                    <!-- Pulau 1 -->
+                    <div class="island-card" onclick="openModuleFromHome(0)">
+                        <div style="display:flex; align-items:center; gap:12px;">
+                            <div class="island-icon-wrap">
+                                <svg viewBox="0 0 64 64" width="100%" height="100%"><rect x="14" y="16" width="36" height="34" rx="10" fill="#6366f1"/><circle cx="25" cy="30" r="4" fill="#fef08a"/><circle cx="39" cy="30" r="4" fill="#fef08a"/><rect x="22" y="40" width="20" height="4" rx="2" fill="#fff"/><line x1="32" y1="6" x2="32" y2="16" stroke="#312e81" stroke-width="4"/><circle cx="32" cy="6" r="4" fill="#facc15"/></svg>
+                            </div>
+                            <div>
+                                <span style="font-size:0.74rem; font-weight:900; color:#4f46e5;">PULAU 1</span>
+                                <h4 style="font-size:1.05rem; font-weight:900; color:#1e1b4b;">Bilangan Bulat</h4>
+                                <p style="font-size:0.8rem; color:#64748b;">Garis bilangan negatif &amp; positif</p>
+                            </div>
+                        </div>
+                        <span class="btn-toy btn-indigo" style="width:100%; padding:9px;">Buka Simulasi Robot &rarr;</span>
+                    </div>
+
+                    <!-- Pulau 2 -->
+                    <div class="island-card" onclick="openModuleFromHome(1)">
+                        <div style="display:flex; align-items:center; gap:12px;">
+                            <div class="island-icon-wrap">
+                                <svg viewBox="0 0 64 64" width="100%" height="100%"><circle cx="32" cy="32" r="24" fill="#fde047" stroke="#ea580c" stroke-width="4"/><path d="M32 32 L32 8 A24 24 0 0 1 56 32 Z" fill="#f97316"/><circle cx="24" cy="24" r="3" fill="#dc2626"/><circle cx="40" cy="40" r="3" fill="#dc2626"/><circle cx="22" cy="40" r="3" fill="#dc2626"/></svg>
+                            </div>
+                            <div>
+                                <span style="font-size:0.74rem; font-weight:900; color:#ea580c;">PULAU 2</span>
+                                <h4 style="font-size:1.05rem; font-weight:900; color:#1e1b4b;">Pecahan &amp; Desimal</h4>
+                                <p style="font-size:0.8rem; color:#64748b;">Konversi pecahan, desimal, persen</p>
+                            </div>
+                        </div>
+                        <span class="btn-toy btn-fire-gold" style="width:100%; padding:9px;">Buka Simulasi Pizza &rarr;</span>
+                    </div>
+
+                    <!-- Pulau 3 -->
+                    <div class="island-card" onclick="openModuleFromHome(2)">
+                        <div style="display:flex; align-items:center; gap:12px;">
+                            <div class="island-icon-wrap">
+                                <svg viewBox="0 0 64 64" width="100%" height="100%"><circle cx="32" cy="32" r="23" fill="#bae6fd" stroke="#0284c7" stroke-width="4"/><line x1="32" y1="32" x2="55" y2="32" stroke="#e11d48" stroke-width="4"/><circle cx="32" cy="32" r="4" fill="#1e1b4b"/></svg>
+                            </div>
+                            <div>
+                                <span style="font-size:0.74rem; font-weight:900; color:#0284c7;">PULAU 3</span>
+                                <h4 style="font-size:1.05rem; font-weight:900; color:#1e1b4b;">Lingkaran &amp; &pi;</h4>
+                                <p style="font-size:0.8rem; color:#64748b;">Jari-jari, keliling &amp; luas roda</p>
+                            </div>
+                        </div>
+                        <span class="btn-toy btn-sky" style="width:100%; padding:9px;">Buka Simulasi Roda &rarr;</span>
+                    </div>
+
+                    <!-- Pulau 4 -->
+                    <div class="island-card" onclick="openModuleFromHome(3)">
+                        <div style="display:flex; align-items:center; gap:12px;">
+                            <div class="island-icon-wrap">
+                                <svg viewBox="0 0 64 64" width="100%" height="100%"><polygon points="32,10 52,21 32,32 12,21" fill="#6ee7b7" stroke="#065f46" stroke-width="2.5"/><polygon points="12,21 32,32 32,54 12,43" fill="#34d399" stroke="#065f46" stroke-width="2.5"/><polygon points="52,21 32,32 32,54 52,43" fill="#10b981" stroke="#065f46" stroke-width="2.5"/></svg>
+                            </div>
+                            <div>
+                                <span style="font-size:0.74rem; font-weight:900; color:#059669;">PULAU 4</span>
+                                <h4 style="font-size:1.05rem; font-weight:900; color:#1e1b4b;">Bangun Ruang</h4>
+                                <p style="font-size:0.8rem; color:#64748b;">Volume kubus &amp; balok satuan 3D</p>
+                            </div>
+                        </div>
+                        <span class="btn-toy btn-emerald" style="width:100%; padding:9px;">Buka Simulasi Kubus 3D &rarr;</span>
+                    </div>
+
+                    <!-- Pulau 5 -->
+                    <div class="island-card" onclick="openModuleFromHome(4)">
+                        <div style="display:flex; align-items:center; gap:12px;">
+                            <div class="island-icon-wrap">
+                                <svg viewBox="0 0 64 64" width="100%" height="100%"><rect x="12" y="34" width="10" height="20" rx="3" fill="#fb7185"/><rect x="27" y="22" width="10" height="32" rx="3" fill="#facc15"/><rect x="42" y="12" width="10" height="42" rx="3" fill="#38bdf8"/></svg>
+                            </div>
+                            <div>
+                                <span style="font-size:0.74rem; font-weight:900; color:#e11d48;">PULAU 5</span>
+                                <h4 style="font-size:1.05rem; font-weight:900; color:#1e1b4b;">Statistika Data</h4>
+                                <p style="font-size:0.8rem; color:#64748b;">Mean (rata-rata), Median &amp; Modus</p>
+                            </div>
+                        </div>
+                        <span class="btn-toy btn-rose" style="width:100%; padding:9px;">Buka Simulasi Grafik &rarr;</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             TAB 2: MATERI PEMBELAJARAN, SUMBER & SIMULASI ANIMASI GAME
+             ========================================================= -->
+        <section id="panel-materi" class="hidden-panel">
+            <div class="game-card">
+                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+                    <h2 style="font-size:1.25rem; font-weight:900; color:#1e1b4b;">📚 Laboratorium Belajar &amp; Simulasi Game</h2>
+                    <button type="button" class="btn-toy btn-indigo" style="padding:7px 14px; font-size:0.82rem;" onclick="switchMainTab('home')">
+                        &larr; Kembali ke Peta Pulau
+                    </button>
+                </div>
+
+                <!-- Pilihan 5 Tab Modul -->
+                <div id="moduleSelectorPills" class="module-pills"></div>
+
+                <!-- Konten Materi Dinamis -->
+                <div id="moduleDetailBox"></div>
+
+                <!-- Area Simulasi Animasi Canvas -->
+                <div class="sim-stage">
+                    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+                        <h3 id="simTitleText" style="font-size:1.05rem; font-weight:900; color:#1e1b4b;">🎮 Simulasi Interaktif</h3>
+                        <div style="display:flex; gap:8px;">
+                            <button type="button" class="btn-toy btn-amber" style="padding:7px 12px; font-size:0.8rem;" onclick="speakSimResult()">
+                                🔊 Bacakan Hasil Simulasi
+                            </button>
+                            <button type="button" class="btn-toy btn-rose" style="padding:7px 12px; font-size:0.8rem;" onclick="resetCurrentSimulation()">
+                                🔄 Reset
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="canvas-wrapper">
+                        <canvas id="mathSimCanvas"></canvas>
+                    </div>
+
+                    <div id="simControlsContainer" class="sim-controls"></div>
+                    <p id="simLiveReadout" style="margin-top:10px; font-weight:900; color:#1e3a8a; background:#e0f2fe; padding:10px 12px; border-radius:12px; font-size:0.9rem;"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             TAB 3: KUIS ADAPTIF 25 SOAL + BANTUAN + PEMBAHASAN + SUARA
+             ========================================================= -->
+        <section id="panel-kuis" class="hidden-panel">
+            <div class="game-card">
+                <div id="quizPlayArea">
+                    <div class="quiz-status-bar">
+                        <div>
+                            <span style="font-weight:900; color:#1e1b4b; font-size:1rem;">
+                                Soal <span id="quizNumberText">1</span> dari 25
+                            </span>
+                            <span id="quizLevelBadge" style="margin-left:8px; background:#fef08a; color:#854d0e; padding:3px 10px; border-radius:999px; font-size:0.78rem; font-weight:900;">
+                                ⭐ Level 1 (Pemula)
+                            </span>
+                        </div>
+                        <div style="font-weight:900; color:#047857; font-size:0.95rem;">
+                            Skor: <span id="quizScoreText">0</span> Poin • Benar: <span id="quizCorrectText">0</span>
+                        </div>
+                    </div>
+
+                    <div class="progress-track">
+                        <div id="quizProgressFill" class="progress-fill"></div>
+                    </div>
+
+                    <p id="adaptiveBannerText" style="font-size:0.82rem; font-weight:800; color:#4338ca; margin-bottom:10px;">
+                        💡 Sistem Adaptif Aktif: Jawab benar terus untuk naik ke soal lebih menantang, atau jika salah akan otomatis diberi soal lebih mudah!
+                    </p>
+
+                    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+                        <span id="quizTopicBadge" style="background:#e0f2fe; color:#0369a1; font-weight:900; font-size:0.78rem; padding:4px 10px; border-radius:999px;">
+                            Topik: Bilangan Bulat
+                        </span>
+                        <div style="display:flex; gap:8px;">
+                            <button type="button" class="btn-toy btn-amber" style="padding:7px 12px; font-size:0.8rem;" onclick="speakCurrentQuestion()">
+                                🔊 Bacakan Soal
+                            </button>
+                            <button type="button" class="btn-toy btn-sky" style="padding:7px 12px; font-size:0.8rem;" onclick="toggleHintBox()">
+                                💡 Bantuan Cara Kerja
+                            </button>
+                        </div>
+                    </div>
+
+                    <h3 id="quizQuestionText" style="font-size:1.15rem; font-weight:900; color:#0f172a; background:#f8fafc; border:2.5px solid #cbd5e1; border-radius:16px; padding:16px;">
+                        Memuat soal pertama...
+                    </h3>
+
+                    <!-- Kotak Bantuan Pengerjaan -->
+                    <div id="quizHintBox" class="hint-panel hidden-panel">
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                            <span>💡 Bantuan Langkah Mudah:</span>
+                            <button type="button" class="btn-toy btn-amber" style="padding:4px 10px; font-size:0.75rem;" onclick="speakHint()">🔊 Dengar Bantuan</button>
+                        </div>
+                        <p id="quizHintText" style="margin-top:6px; font-weight:700;"></p>
+                    </div>
+
+                    <!-- Pilihan Jawaban A, B, C, D -->
+                    <div id="quizOptionsContainer" class="option-grid"></div>
+
+                    <!-- Tombol Kirim / Lanjut -->
+                    <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:10px;">
+                        <button type="button" id="btnSubmitAnswer" class="btn-toy btn-fire-gold" onclick="submitQuizAnswer()">
+                            ✅ Cek Jawaban Saya
+                        </button>
+                        <button type="button" id="btnNextQuestion" class="btn-toy btn-indigo hidden-panel" onclick="nextAdaptiveQuestion()">
+                            Soal Berikutnya &rarr;
+                        </button>
+                    </div>
+
+                    <!-- Panel Pembahasan Lengkap -->
+                    <div id="quizFeedbackBox" class="feedback-panel hidden-panel">
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                            <h4 id="feedbackTitleText" style="font-size:1rem; font-weight:900;"></h4>
+                            <button type="button" class="btn-toy btn-sky" style="padding:5px 10px; font-size:0.78rem;" onclick="speakExplanation()">
+                                🔊 Bacakan Pembahasan
+                            </button>
+                        </div>
+                        <p id="feedbackExplanationText" style="margin-top:6px; font-size:0.92rem; font-weight:700;"></p>
+                    </div>
+                </div>
+
+                <!-- Layar Hasil Akhir 25 Soal -->
+                <div id="quizResultScreen" class="hidden-panel" style="text-align:center; padding:16px;">
+                    <div style="font-size:3rem;">🏆</div>
+                    <h2 style="font-size:1.5rem; font-weight:900; color:#1e1b4b; margin:6px 0;">
+                        Hebat, <span id="resultStudentName">Petualang</span>!
+                    </h2>
+                    <p id="newRecordBadge" class="hidden-panel" style="display:inline-block; background:#facc15; color:#451a03; font-weight:900; padding:5px 14px; border-radius:999px; margin-bottom:10px;">
+                        🎉 REKOR NILAI TERTINGGI BARU!
+                    </p>
+                    <p style="font-size:0.95rem; font-weight:700; color:#475569;">Kamu telah menuntaskan 25 Soal Tantangan Matematika Kelas 6 SD.</p>
+
+                    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:10px; margin:16px 0;">
+                        <div style="background:#eef2ff; border:2px solid #818cf8; border-radius:16px; padding:12px;">
+                            <div style="font-size:0.78rem; font-weight:800; color:#4338ca;">Skor Sesi Ini</div>
+                            <div id="finalScoreVal" style="font-size:1.5rem; font-weight:900; color:#1e1b4b;">0</div>
+                        </div>
+                        <div style="background:#fef9c3; border:2px solid #facc15; border-radius:16px; padding:12px;">
+                            <div style="font-size:0.78rem; font-weight:800; color:#92400e;">Rekor Terbaikmu</div>
+                            <div id="finalPersonalBestVal" style="font-size:1.5rem; font-weight:900; color:#78350f;">0</div>
+                        </div>
+                        <div style="background:#ecfdf5; border:2px solid #34d399; border-radius:16px; padding:12px;">
+                            <div style="font-size:0.78rem; font-weight:800; color:#065f46;">Jawaban Benar</div>
+                            <div id="finalCorrectVal" style="font-size:1.5rem; font-weight:900; color:#064e3b;">0 / 25</div>
+                        </div>
+                        <div style="background:#f0f9ff; border:2px solid #38bdf8; border-radius:16px; padding:12px;">
+                            <div style="font-size:0.78rem; font-weight:800; color:#0369a1;">Level Tertinggi</div>
+                            <div id="finalMaxLevelVal" style="font-size:1.05rem; font-weight:900; color:#0c4a6e; margin-top:4px;">Level 1</div>
+                        </div>
+                    </div>
+
+                    <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px;">
+                        <button type="button" class="btn-toy btn-amber" onclick="speakFinalResult()">🔊 Bacakan Hasil</button>
+                        <button type="button" class="btn-toy btn-indigo" onclick="switchMainTab('juara')">🏆 Lihat Papan Juara</button>
+                        <button type="button" class="btn-toy btn-fire-gold" onclick="restartAdaptiveQuiz()">🔄 Mainkan Kuis Lagi</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             TAB 4: PAPAN JUARA & NILAI TERTINGGI (LOCALSTORAGE)
+             ========================================================= -->
+        <section id="panel-juara" class="hidden-panel">
+            <div class="game-card">
+                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+                    <div>
+                        <h2 style="font-size:1.25rem; font-weight:900; color:#1e1b4b;">🏆 Papan Juara &amp; Nilai Tertinggi</h2>
+                        <p style="font-size:0.84rem; font-weight:700; color:#475569;">Peringkat otomatis tersimpan di perangkat untuk semua siswa yang bermain.</p>
+                    </div>
+                    <button type="button" class="btn-toy btn-amber" style="padding:8px 14px; font-size:0.82rem;" onclick="speakLeaderboardTop3()">
+                        🔊 Umumkan Juara 1-3
+                    </button>
+                </div>
+
+                <!-- Podium Juara 1, 2, 3 -->
+                <div id="podiumContainer" class="podium-grid"></div>
+
+                <!-- Tabel Peringkat 10 Besar -->
+                <div style="overflow-x:auto; border-radius:16px; border:2px solid #bae6fd;">
+                    <table class="rank-table">
+                        <thead>
+                            <tr>
+                                <th>Peringkat</th>
+                                <th>Nama Petualang</th>
+                                <th>Kelas</th>
+                                <th>Level Tertinggi</th>
+                                <th>Benar</th>
+                                <th style="text-align:right;">Nilai Tertinggi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboardTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- =========================================================
+         VANILLA JAVASCRIPT STANDAR (100% MANDIRI & ANTI LAYAR PUTIH)
+         ========================================================= -->
+    <script>
+        /* -----------------------------------------------------------
+           0. IDENTITAS PENYUSUN & LOGO BRAND KUSTOM (LOCALSTORAGE)
+           ----------------------------------------------------------- */
+        var STORAGE_IDENTITY_KEY = 'syarul_math6_identity_v1';
+        var DEFAULT_LOGO_SVG =
+            '<svg width="42" height="42" viewBox="0 0 64 64">' +
+                '<path d="M32 6 C44 18 46 34 42 46 L22 46 C18 34 20 18 32 6 Z" fill="#ffffff"/>' +
+                '<path d="M32 6 C37 12 40 18 41 22 L23 22 C24 18 27 12 32 6 Z" fill="#f43f5e"/>' +
+                '<circle cx="32" cy="31" r="6" fill="#0284c7"/>' +
+                '<polygon points="22,38 12,48 22,46" fill="#facc15"/>' +
+                '<polygon points="42,38 52,48 42,46" fill="#facc15"/>' +
+                '<polygon points="27,46 32,58 37,46" fill="#fb923c"/>' +
+            '</svg>';
+
+        var creatorProfile = {
+            name: 'SYARUL PERMONO',
+            nim: '2683207054',
+            className: 'B',
+            prodi: 'Pendidikan Informatika',
+            semester: '1',
+            logoDataUrl: ''
+        };
+
+        function loadCreatorProfile() {
+            try {
+                var raw = localStorage.getItem(STORAGE_IDENTITY_KEY);
+                if (raw) {
+                    var parsed = JSON.parse(raw);
+                    if (parsed && typeof parsed === 'object') {
+                        creatorProfile.name = parsed.name || creatorProfile.name;
+                        creatorProfile.nim = parsed.nim || creatorProfile.nim;
+                        creatorProfile.className = parsed.className || creatorProfile.className;
+                        creatorProfile.prodi = parsed.prodi || creatorProfile.prodi;
+                        creatorProfile.semester = parsed.semester || creatorProfile.semester;
+                        creatorProfile.logoDataUrl = parsed.logoDataUrl || '';
+                    }
+                }
+            } catch (e) {}
+            renderCreatorIdentityUI();
+        }
+
+        function saveCreatorProfileToStorage() {
+            try {
+                localStorage.setItem(STORAGE_IDENTITY_KEY, JSON.stringify(creatorProfile));
+            } catch (e) {}
+        }
+
+        function renderCreatorIdentityUI() {
+            var loginMeta = document.getElementById('loginCreatorDisplay');
+            var headerMeta = document.getElementById('headerCreatorDisplay');
+            if (loginMeta) {
+                loginMeta.innerHTML = 'Karya: <strong style="color:#ffffff;">' + creatorProfile.name + '</strong> • NIM: <strong style="color:#ffffff;">' + creatorProfile.nim + '</strong> • Kelas <strong style="color:#ffffff;">' + creatorProfile.className + '</strong> • Prodi ' + creatorProfile.prodi + ' (Semester ' + creatorProfile.semester + ')';
+            }
+            if (headerMeta) {
+                headerMeta.innerHTML = 'Karya: <strong>' + creatorProfile.name + '</strong> • NIM: <strong>' + creatorProfile.nim + '</strong> • Kelas <strong>' + creatorProfile.className + '</strong> • Prodi ' + creatorProfile.prodi + ' (Semester ' + creatorProfile.semester + ')';
+            }
+
+            var logoMarkup = creatorProfile.logoDataUrl
+                ? '<img src="' + creatorProfile.logoDataUrl + '" alt="Logo Brand">'
+                : DEFAULT_LOGO_SVG;
+
+            var loginLogoEl = document.getElementById('loginBrandLogoView');
+            var headerLogoEl = document.getElementById('headerBrandLogoView');
+            if (loginLogoEl) loginLogoEl.innerHTML = logoMarkup;
+            if (headerLogoEl) headerLogoEl.innerHTML = logoMarkup;
+        }
+
+        function triggerLogoUpload() {
+            playTone('click');
+            var input = document.getElementById('brandLogoFileInput');
+            if (input) input.click();
+        }
+
+        function handleBrandLogoUpload(event) {
+            var file = event && event.target && event.target.files ? event.target.files[0] : null;
+            if (!file) return;
+            var reader = new FileReader();
+            reader.onload = function (e) {
+                var img = new Image();
+                img.onload = function () {
+                    var canvas = document.createElement('canvas');
+                    var size = 256;
+                    canvas.width = size;
+                    canvas.height = size;
+                    var ctx = canvas.getContext('2d');
+                    var minSide = Math.min(img.width, img.height);
+                    var sx = (img.width - minSide) / 2;
+                    var sy = (img.height - minSide) / 2;
+                    ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+                    creatorProfile.logoDataUrl = canvas.toDataURL('image/png', 0.9);
+                    saveCreatorProfileToStorage();
+                    renderCreatorIdentityUI();
+                    playTone('correct');
+                    speakText('Logo berhasil diperbarui!');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function resetBrandLogo() {
+            playTone('click');
+            creatorProfile.logoDataUrl = '';
+            saveCreatorProfileToStorage();
+            renderCreatorIdentityUI();
+            speakText('Logo dikembalikan ke ikon roket semula.');
+        }
+
+        function toggleIdentityEditor(scope) {
+            playTone('click');
+            var drawerId = scope === 'login' ? 'identityEditorLogin' : 'identityEditorMain';
+            var drawer = document.getElementById(drawerId);
+            if (!drawer) return;
+            var isHidden = drawer.classList.contains('hidden-panel');
+            if (isHidden) {
+                var suffix = scope === 'login' ? 'Login' : 'Main';
+                document.getElementById('editName' + suffix).value = creatorProfile.name;
+                document.getElementById('editNim' + suffix).value = creatorProfile.nim;
+                document.getElementById('editClass' + suffix).value = creatorProfile.className;
+                document.getElementById('editProdi' + suffix).value = creatorProfile.prodi;
+                document.getElementById('editSem' + suffix).value = creatorProfile.semester;
+                drawer.classList.remove('hidden-panel');
+            } else {
+                drawer.classList.add('hidden-panel');
+            }
+        }
+
+        function saveIdentityChanges(scope) {
+            var suffix = scope === 'login' ? 'Login' : 'Main';
+            var n = document.getElementById('editName' + suffix).value.trim();
+            var nim = document.getElementById('editNim' + suffix).value.trim();
+            var cls = document.getElementById('editClass' + suffix).value.trim();
+            var prodi = document.getElementById('editProdi' + suffix).value.trim();
+            var sem = document.getElementById('editSem' + suffix).value.trim();
+
+            if (n) creatorProfile.name = n;
+            if (nim) creatorProfile.nim = nim;
+            if (cls) creatorProfile.className = cls;
+            if (prodi) creatorProfile.prodi = prodi;
+            if (sem) creatorProfile.semester = sem;
+
+            saveCreatorProfileToStorage();
+            renderCreatorIdentityUI();
+            toggleIdentityEditor(scope);
+            playTone('correct');
+            speakText('Identitas penyusun berhasil disimpan.');
+        }
+
+        /* -----------------------------------------------------------
+           1. DATA 6 AVATAR SVG DETAIL & PROFIL SISWA (LOCALSTORAGE)
+           ----------------------------------------------------------- */
+        var AVATARS = [
+            {
+                id: 'cat',
+                name: 'Kucing Astro',
+                svg: '<svg viewBox="0 0 80 80" width="100%" height="100%">' +
+                     '<defs><linearGradient id="catFur" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FBBF24"/><stop offset="100%" stop-color="#EA580C"/></linearGradient>' +
+                     '<radialGradient id="astroVisor" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.65"/><stop offset="60%" stop-color="#BAE6FD" stop-opacity="0.22"/><stop offset="100%" stop-color="#0284C7" stop-opacity="0.38"/></radialGradient></defs>' +
+                     '<circle cx="40" cy="40" r="36" fill="#0F172A"/>' +
+                     '<circle cx="16" cy="18" r="1.5" fill="#FACC15"/><circle cx="64" cy="20" r="1.8" fill="#FFFFFF"/><circle cx="60" cy="58" r="1.4" fill="#38BDF8"/>' +
+                     '<path d="M18 32 L13 10 L32 22 Z" fill="#F97316" stroke="#9A3412" stroke-width="2.2" stroke-linejoin="round"/>' +
+                     '<path d="M19 28 L16 15 L28 22 Z" fill="#FDBA74"/>' +
+                     '<path d="M62 32 L67 10 L48 22 Z" fill="#F97316" stroke="#9A3412" stroke-width="2.2" stroke-linejoin="round"/>' +
+                     '<path d="M61 28 L64 15 L52 22 Z" fill="#FDBA74"/>' +
+                     '<circle cx="40" cy="43" r="22" fill="url(#catFur)" stroke="#9A3412" stroke-width="2.2"/>' +
+                     '<path d="M36 22 L40 28 L44 22" fill="#C2410C"/>' +
+                     '<ellipse cx="40" cy="49" rx="13" ry="10" fill="#FEF3C7"/>' +
+                     '<ellipse cx="25" cy="46" rx="4" ry="2.5" fill="#FB7185" opacity="0.65"/>' +
+                     '<ellipse cx="55" cy="46" rx="4" ry="2.5" fill="#FB7185" opacity="0.65"/>' +
+                     '<circle cx="31" cy="40" r="4.2" fill="#1E1B4B"/><circle cx="32.4" cy="38.5" r="1.5" fill="#FFFFFF"/>' +
+                     '<circle cx="49" cy="40" r="4.2" fill="#1E1B4B"/><circle cx="50.4" cy="38.5" r="1.5" fill="#FFFFFF"/>' +
+                     '<polygon points="40,44 36.8,48 43.2,48" fill="#F43F5E"/>' +
+                     '<path d="M34 51 Q37 54 40 51 Q43 54 46 51" stroke="#7C2D12" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
+                     '<line x1="16" y1="45" x2="26" y2="47" stroke="#FFFBEB" stroke-width="1.6" stroke-linecap="round"/>' +
+                     '<line x1="16" y1="50" x2="26" y2="50" stroke="#FFFBEB" stroke-width="1.6" stroke-linecap="round"/>' +
+                     '<line x1="54" y1="47" x2="64" y2="45" stroke="#FFFBEB" stroke-width="1.6" stroke-linecap="round"/>' +
+                     '<line x1="54" y1="50" x2="64" y2="50" stroke="#FFFBEB" stroke-width="1.6" stroke-linecap="round"/>' +
+                     '<circle cx="40" cy="41" r="32" fill="url(#astroVisor)" stroke="#38BDF8" stroke-width="3"/>' +
+                     '<path d="M21 25 A23 23 0 0 1 36 16" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.85"/>' +
+                     '<rect x="19" y="65" width="42" height="9" rx="4.5" fill="#FACC15" stroke="#B45309" stroke-width="2"/>' +
+                     '<circle cx="40" cy="69.5" r="2.5" fill="#EF4444"/>' +
+                     '</svg>'
+            },
+            {
+                id: 'robot',
+                name: 'Robot Pintar',
+                svg: '<svg viewBox="0 0 80 80" width="100%" height="100%">' +
+                     '<defs><linearGradient id="botHead" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#60A5FA"/><stop offset="100%" stop-color="#4F46E5"/></linearGradient>' +
+                     '<linearGradient id="botScreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1E1B4B"/><stop offset="100%" stop-color="#312E81"/></linearGradient></defs>' +
+                     '<circle cx="40" cy="40" r="36" fill="#EEF2FF"/>' +
+                     '<line x1="40" y1="11" x2="40" y2="22" stroke="#312E81" stroke-width="4" stroke-linecap="round"/>' +
+                     '<circle cx="40" cy="10" r="6" fill="#FACC15" stroke="#B45309" stroke-width="2"/>' +
+                     '<circle cx="38" cy="8" r="2" fill="#FEF9C3"/>' +
+                     '<rect x="10" y="36" width="8" height="16" rx="4" fill="#F59E0B" stroke="#92400E" stroke-width="2"/>' +
+                     '<rect x="62" y="36" width="8" height="16" rx="4" fill="#F59E0B" stroke="#92400E" stroke-width="2"/>' +
+                     '<rect x="17" y="21" width="46" height="44" rx="14" fill="url(#botHead)" stroke="#1E1B4B" stroke-width="2.6"/>' +
+                     '<rect x="23" y="28" width="34" height="28" rx="9" fill="url(#botScreen)" stroke="#93C5FD" stroke-width="2"/>' +
+                     '<circle cx="32" cy="39" r="5" fill="#38BDF8"/><circle cx="33.5" cy="37.5" r="1.8" fill="#FFFFFF"/>' +
+                     '<circle cx="48" cy="39" r="5" fill="#38BDF8"/><circle cx="49.5" cy="37.5" r="1.8" fill="#FFFFFF"/>' +
+                     '<circle cx="27" cy="45" r="2.5" fill="#F472B6" opacity="0.8"/>' +
+                     '<circle cx="53" cy="45" r="2.5" fill="#F472B6" opacity="0.8"/>' +
+                     '<path d="M33 47 Q40 53 47 47" stroke="#34D399" stroke-width="3" fill="none" stroke-linecap="round"/>' +
+                     '<rect x="28" y="65" width="24" height="8" rx="4" fill="#38BDF8" stroke="#1E3A8A" stroke-width="2"/>' +
+                     '</svg>'
+            },
+            {
+                id: 'owl',
+                name: 'Burung Hantu',
+                svg: '<svg viewBox="0 0 80 80" width="100%" height="100%">' +
+                     '<defs><linearGradient id="owlBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#A78BFA"/><stop offset="100%" stop-color="#6D28D9"/></linearGradient></defs>' +
+                     '<circle cx="40" cy="40" r="36" fill="#F3E8FF"/>' +
+                     '<path d="M18 33 L15 20 L27 26 Z" fill="#7C3AED" stroke="#4C1D95" stroke-width="2" stroke-linejoin="round"/>' +
+                     '<path d="M62 33 L65 20 L53 26 Z" fill="#7C3AED" stroke="#4C1D95" stroke-width="2" stroke-linejoin="round"/>' +
+                     '<ellipse cx="40" cy="47" rx="24" ry="23" fill="url(#owlBody)" stroke="#4C1D95" stroke-width="2.4"/>' +
+                     '<ellipse cx="40" cy="57" rx="14" ry="11" fill="#EDE9FE"/>' +
+                     '<path d="M33 55 Q36.5 58 40 55 Q43.5 58 47 55" stroke="#8B5CF6" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+                     '<circle cx="30" cy="41" r="9.5" fill="#FFFFFF" stroke="#4C1D95" stroke-width="2.2"/>' +
+                     '<circle cx="50" cy="41" r="9.5" fill="#FFFFFF" stroke="#4C1D95" stroke-width="2.2"/>' +
+                     '<circle cx="31" cy="41" r="4.5" fill="#1E1B4B"/><circle cx="32.5" cy="39.5" r="1.6" fill="#FFFFFF"/>' +
+                     '<circle cx="49" cy="41" r="4.5" fill="#1E1B4B"/><circle cx="50.5" cy="39.5" r="1.6" fill="#FFFFFF"/>' +
+                     '<polygon points="40,45 36,52 44,52" fill="#F59E0B" stroke="#B45309" stroke-width="1.5" stroke-linejoin="round"/>' +
+                     '<polygon points="40,8 62,17 40,25 18,17" fill="#1E1B4B" stroke="#FACC15" stroke-width="1.8" stroke-linejoin="round"/>' +
+                     '<rect x="28" y="20" width="24" height="6" rx="2" fill="#312E81"/>' +
+                     '<line x1="58" y1="18" x2="61" y2="29" stroke="#FACC15" stroke-width="2.4" stroke-linecap="round"/>' +
+                     '<circle cx="61" cy="30" r="2.5" fill="#F59E0B"/>' +
+                     '</svg>'
+            },
+            {
+                id: 'panda',
+                name: 'Panda Ceria',
+                svg: '<svg viewBox="0 0 80 80" width="100%" height="100%">' +
+                     '<circle cx="40" cy="40" r="36" fill="#ECFDF5"/>' +
+                     '<circle cx="20" cy="22" r="9" fill="#1E293B"/>' +
+                     '<circle cx="60" cy="22" r="9" fill="#1E293B"/>' +
+                     '<ellipse cx="40" cy="45" rx="25" ry="22" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.6"/>' +
+                     '<ellipse cx="29" cy="42" rx="7.5" ry="8.5" transform="rotate(-15 29 42)" fill="#1E293B"/>' +
+                     '<ellipse cx="51" cy="42" rx="7.5" ry="8.5" transform="rotate(15 51 42)" fill="#1E293B"/>' +
+                     '<circle cx="30" cy="41" r="3.4" fill="#FFFFFF"/><circle cx="31" cy="40" r="1.4" fill="#0F172A"/>' +
+                     '<circle cx="50" cy="41" r="3.4" fill="#FFFFFF"/><circle cx="51" cy="40" r="1.4" fill="#0F172A"/>' +
+                     '<ellipse cx="22" cy="50" rx="4.5" ry="2.8" fill="#FDA4AF"/>' +
+                     '<ellipse cx="58" cy="50" rx="4.5" ry="2.8" fill="#FDA4AF"/>' +
+                     '<ellipse cx="40" cy="49" rx="4.5" ry="3.2" fill="#1E293B"/>' +
+                     '<path d="M34 54 Q40 59 46 54" stroke="#1E293B" stroke-width="2.5" fill="none" stroke-linecap="round"/>' +
+                     '<path d="M40 23 L40 13" stroke="#15803D" stroke-width="3" stroke-linecap="round"/>' +
+                     '<path d="M40 15 Q30 8 27 16 Q34 20 40 15 Z" fill="#22C55E" stroke="#15803D" stroke-width="1.5"/>' +
+                     '<path d="M40 14 Q50 7 53 15 Q46 19 40 14 Z" fill="#4ADE80" stroke="#15803D" stroke-width="1.5"/>' +
+                     '</svg>'
+            },
+            {
+                id: 'fox',
+                name: 'Rubah Cerdik',
+                svg: '<svg viewBox="0 0 80 80" width="100%" height="100%">' +
+                     '<defs><linearGradient id="foxFur" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FB923C"/><stop offset="100%" stop-color="#EA580C"/></linearGradient></defs>' +
+                     '<circle cx="40" cy="40" r="36" fill="#FFF7ED"/>' +
+                     '<polygon points="16,34 14,10 34,23" fill="#EA580C" stroke="#9A3412" stroke-width="2.2" stroke-linejoin="round"/>' +
+                     '<polygon points="18,29 17,15 29,23" fill="#FEF3C7"/>' +
+                     '<polygon points="64,34 66,10 46,23" fill="#EA580C" stroke="#9A3412" stroke-width="2.2" stroke-linejoin="round"/>' +
+                     '<polygon points="62,29 63,15 51,23" fill="#FEF3C7"/>' +
+                     '<path d="M16 42 C16 25 64 25 64 42 C64 56 48 64 40 64 C32 64 16 56 16 42 Z" fill="url(#foxFur)" stroke="#9A3412" stroke-width="2.3"/>' +
+                     '<path d="M17 43 Q28 45 40 51 Q52 45 63 43 C61 55 48 63 40 63 C32 63 19 55 17 43 Z" fill="#FFFFFF"/>' +
+                     '<circle cx="30" cy="39" r="3.8" fill="#1E1B4B"/><circle cx="31.3" cy="37.7" r="1.4" fill="#FFFFFF"/>' +
+                     '<circle cx="50" cy="39" r="3.8" fill="#1E1B4B"/><circle cx="51.3" cy="37.7" r="1.4" fill="#FFFFFF"/>' +
+                     '<circle cx="40" cy="50" r="3.8" fill="#1E1B4B"/>' +
+                     '<path d="M35 55 Q40 59 45 55" stroke="#9A3412" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
+                     '<path d="M22 62 Q40 68 58 62 L55 71 Q40 75 25 71 Z" fill="#10B981" stroke="#065F46" stroke-width="2"/>' +
+                     '<path d="M46 65 L52 75 L44 75 Z" fill="#FACC15" stroke="#B45309" stroke-width="1.6"/>' +
+                     '</svg>'
+            },
+            {
+                id: 'bunny',
+                name: 'Kelinci Roket',
+                svg: '<svg viewBox="0 0 80 80" width="100%" height="100%">' +
+                     '<circle cx="40" cy="40" r="36" fill="#FDF2F8"/>' +
+                     '<rect x="24" y="6" width="11" height="28" rx="5.5" transform="rotate(-8 29 20)" fill="#FCE7F3" stroke="#BE185D" stroke-width="2.3"/>' +
+                     '<rect x="27" y="10" width="5" height="20" rx="2.5" transform="rotate(-8 29 20)" fill="#F472B6"/>' +
+                     '<rect x="45" y="6" width="11" height="28" rx="5.5" transform="rotate(8 51 20)" fill="#FCE7F3" stroke="#BE185D" stroke-width="2.3"/>' +
+                     '<rect x="48" y="10" width="5" height="20" rx="2.5" transform="rotate(8 51 20)" fill="#F472B6"/>' +
+                     '<ellipse cx="40" cy="47" rx="23" ry="21" fill="#FCE7F3" stroke="#BE185D" stroke-width="2.4"/>' +
+                     '<circle cx="31" cy="46" r="3.8" fill="#1E1B4B"/><circle cx="32.2" cy="44.8" r="1.4" fill="#FFFFFF"/>' +
+                     '<circle cx="49" cy="46" r="3.8" fill="#1E1B4B"/><circle cx="50.2" cy="44.8" r="1.4" fill="#FFFFFF"/>' +
+                     '<ellipse cx="23" cy="52" rx="4" ry="2.4" fill="#FB7185" opacity="0.7"/>' +
+                     '<ellipse cx="57" cy="52" rx="4" ry="2.4" fill="#FB7185" opacity="0.7"/>' +
+                     '<polygon points="40,50 37,54 43,54" fill="#EC4899"/>' +
+                     '<path d="M35 57 Q40 61 45 57" stroke="#9D174D" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
+                     '<rect x="19" y="29" width="42" height="6" rx="3" fill="#0284C7"/>' +
+                     '<rect x="22" y="25" width="16" height="12" rx="5" fill="#38BDF8" stroke="#1E3A8A" stroke-width="2.2"/>' +
+                     '<rect x="42" y="25" width="16" height="12" rx="5" fill="#38BDF8" stroke="#1E3A8A" stroke-width="2.2"/>' +
+                     '<line x1="25" y1="28" x2="31" y2="34" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>' +
+                     '<line x1="45" y1="28" x2="51" y2="34" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>' +
+                     '</svg>'
+            }
+        ];
+
+        var activeModuleIdx = 0;
+        var simState = {
+            robotPos: 0,
+            robotTarget: 0,
+            fracNum: 3,
+            fracDen: 8,
+            circleR: 7,
+            wheelRollProgress: 0,
+            wheelRolling: false,
+            boxP: 3,
+            boxL: 2,
+            boxT: 2,
+            statScores: [80, 90, 80, 70, 100]
+        };
+
+        var STORAGE_RECORDS_KEY = 'syarul_math6_records_v2';
+        var STORAGE_ACTIVE_KEY = 'syarul_math6_active_v2';
+        var selectedAvatarId = 'cat';
+        var currentStudent = {
+            id: 'guest_default',
+            name: 'Petualang Cilik',
+            className: 'Kelas 6A',
+            avatarId: 'cat',
+            highScore: 0,
+            correctCount: 0,
+            maxLevel: 1
+        };
+
+        function getAvatarSvg(id) {
+            for (var i = 0; i < AVATARS.length; i++) {
+                if (AVATARS[i].id === id) return AVATARS[i].svg;
+            }
+            return AVATARS[0].svg;
+        }
+
+        function renderAvatarPicker() {
+            var grid = document.getElementById('avatarPickerGrid');
+            if (!grid) return;
+            var html = '';
+            for (var i = 0; i < AVATARS.length; i++) {
+                var av = AVATARS[i];
+                var activeClass = av.id === selectedAvatarId ? ' active' : '';
+                html += '<button type="button" class="avatar-choice' + activeClass + '" onclick="selectLoginAvatar(\'' + av.id + '\')">' +
+                        '<div style="width:54px; height:54px; margin:0 auto 6px auto;">' + av.svg + '</div>' +
+                        '<div>' + av.name + '</div></button>';
+            }
+            grid.innerHTML = html;
+        }
+
+        function selectLoginAvatar(id) {
+            playTone('click');
+            selectedAvatarId = id;
+            renderAvatarPicker();
+        }
+
+        function getAllRecords() {
+            try {
+                var raw = localStorage.getItem(STORAGE_RECORDS_KEY);
+                if (raw) {
+                    var parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+                }
+            } catch (e) {}
+            var defaults = [
+                { id: 'seed_1', name: 'Nadia Putri', className: 'Kelas 6A', avatarId: 'owl', highScore: 480, correctCount: 22, maxLevel: 3 },
+                { id: 'seed_2', name: 'Raka Pratama', className: 'Kelas 6B', avatarId: 'robot', highScore: 410, correctCount: 19, maxLevel: 3 },
+                { id: 'seed_3', name: 'Alya Zahra', className: 'Kelas 6A', avatarId: 'bunny', highScore: 340, correctCount: 17, maxLevel: 2 }
+            ];
+            saveAllRecords(defaults);
+            return defaults;
+        }
+
+        function saveAllRecords(list) {
+            try {
+                localStorage.setItem(STORAGE_RECORDS_KEY, JSON.stringify(list));
+            } catch (e) {}
+        }
+
+        function renderSavedAccounts() {
+            var list = getAllRecords();
+            var container = document.getElementById('savedAccountsList');
+            if (!container) return;
+            var html = '';
+            for (var i = 0; i < list.length; i++) {
+                var acc = list[i];
+                html += '<button type="button" class="btn-toy btn-sky" style="padding:6px 12px; font-size:0.8rem;" onclick="quickLoginById(\'' + acc.id + '\')">' +
+                        '👤 ' + acc.name + ' (' + acc.className + ' • ' + acc.highScore + ' Poin)</button>';
+            }
+            container.innerHTML = html;
+        }
+
+        function handleStudentLogin(event) {
+            if (event) event.preventDefault();
+            var nameInput = document.getElementById('studentNameInput');
+            var classInput = document.getElementById('studentClassInput');
+            var msgEl = document.getElementById('loginFeedbackMsg');
+
+            var rawName = nameInput ? nameInput.value.trim() : '';
+            if (!rawName) {
+                if (msgEl) msgEl.textContent = '⚠️ Silakan ketik nama panggilanmu terlebih dahulu ya!';
+                speakText('Silakan ketik nama panggilanmu terlebih dahulu ya!');
+                return;
+            }
+            if (msgEl) msgEl.textContent = '';
+
+            var cls = classInput ? classInput.value : 'Kelas 6A';
+            var list = getAllRecords();
+            var found = null;
+            for (var i = 0; i < list.length; i++) {
+                if (list[i].name.toLowerCase() === rawName.toLowerCase() && list[i].className === cls) {
+                    found = list[i];
+                    break;
+                }
+            }
+
+            if (found) {
+                found.avatarId = selectedAvatarId;
+                currentStudent = found;
+            } else {
+                currentStudent = {
+                    id: 'student_' + Date.now(),
+                    name: rawName,
+                    className: cls,
+                    avatarId: selectedAvatarId,
+                    highScore: 0,
+                    correctCount: 0,
+                    maxLevel: 1
+                };
+                list.push(currentStudent);
+            }
+
+            saveAllRecords(list);
+            try { localStorage.setItem(STORAGE_ACTIVE_KEY, currentStudent.id); } catch (e) {}
+            applyStudentToUI(currentStudent);
+            enterMainAppView();
+            playTone('correct');
+            speakText('Selamat datang ' + currentStudent.name + ' dari ' + currentStudent.className + '! Ayo mulai petualangan matematika.');
+        }
+
+        function quickLoginById(id) {
+            var list = getAllRecords();
+            for (var i = 0; i < list.length; i++) {
+                if (list[i].id === id) {
+                    currentStudent = list[i];
+                    selectedAvatarId = list[i].avatarId;
+                    try { localStorage.setItem(STORAGE_ACTIVE_KEY, currentStudent.id); } catch (e) {}
+                    applyStudentToUI(currentStudent);
+                    enterMainAppView();
+                    playTone('correct');
+                    speakText('Halo ' + currentStudent.name + '! Selamat melanjutkan petualangan belajar.');
+                    return;
+                }
+            }
+        }
+
+        function applyStudentToUI(student) {
+            var hName = document.getElementById('headerStudentName');
+            var hClass = document.getElementById('headerStudentClass');
+            var hScore = document.getElementById('headerStudentHighScore');
+            var hAv = document.getElementById('headerStudentAvatar');
+            var greet = document.getElementById('heroStudentGreeting');
+            var resName = document.getElementById('resultStudentName');
+
+            if (hName) hName.textContent = student.name;
+            if (hClass) hClass.textContent = student.className;
+            if (hScore) hScore.textContent = student.highScore || 0;
+            if (hAv) hAv.innerHTML = getAvatarSvg(student.avatarId);
+            if (greet) greet.textContent = student.name + ' (' + student.className + ')';
+            if (resName) resName.textContent = student.name;
+            renderSavedAccounts();
+            renderLeaderboard();
+        }
+
+        function enterMainAppView() {
+            var loginScr = document.getElementById('login-screen');
+            var mainApp = document.getElementById('main-app');
+            if (loginScr) loginScr.classList.add('hidden-panel');
+            if (mainApp) mainApp.classList.remove('hidden-panel');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            resizeAndDrawSim();
+            applyScrollRevealClasses();
+        }
+
+        function logoutStudentScreen() {
+            playTone('click');
+            try { localStorage.removeItem(STORAGE_ACTIVE_KEY); } catch (e) {}
+            renderSavedAccounts();
+            var loginScr = document.getElementById('login-screen');
+            var mainApp = document.getElementById('main-app');
+            if (mainApp) mainApp.classList.add('hidden-panel');
+            if (loginScr) loginScr.classList.remove('hidden-panel');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* -----------------------------------------------------------
+           2. PENANGGALAN & JAM REAL-TIME BAHASA INDONESIA
+           ----------------------------------------------------------- */
+        function updateLiveClock() {
+            var now = new Date();
+            var hariList = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+            var bulanList = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+
+            var dateStr = hariList[now.getDay()] + ', ' + now.getDate() + ' ' + bulanList[now.getMonth()] + ' ' + now.getFullYear();
+            var hh = String(now.getHours()).padStart(2, '0');
+            var mm = String(now.getMinutes()).padStart(2, '0');
+            var ss = String(now.getSeconds()).padStart(2, '0');
+            var timeStr = hh + ':' + mm + ':' + ss + ' WIB';
+
+            var d1 = document.getElementById('loginDateText');
+            var t1 = document.getElementById('loginTimeText');
+            var d2 = document.getElementById('liveDateText');
+            var t2 = document.getElementById('liveTimeText');
+            if (d1) d1.textContent = dateStr;
+            if (t1) t1.textContent = timeStr;
+            if (d2) d2.textContent = dateStr;
+            if (t2) t2.textContent = timeStr;
+        }
+
+        /* -----------------------------------------------------------
+           3. SISTEM SUARA PEMANDU (TEXT-TO-SPEECH) & EFEK BUNYI
+           ----------------------------------------------------------- */
+        var voiceEnabled = true;
+
+        function toggleAudioSystem() {
+            voiceEnabled = !voiceEnabled;
+            var label = document.getElementById('voiceIconText');
+            if (label) label.textContent = voiceEnabled ? '🔊 Suara Aktif' : '🔇 Suara Mati';
+            if (!voiceEnabled && 'speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            } else {
+                playTone('click');
+                speakText('Suara pemandu telah diaktifkan.');
+            }
+        }
+
+        function speakText(text) {
+            if (!voiceEnabled) return;
+            try {
+                if ('speechSynthesis' in window) {
+                    window.speechSynthesis.cancel();
+                    var utter = new SpeechSynthesisUtterance(text);
+                    utter.lang = 'id-ID';
+                    utter.rate = 0.98;
+                    utter.pitch = 1.05;
+                    window.speechSynthesis.speak(utter);
+                }
+            } catch (e) {}
+        }
+
+        function playTone(type) {
+            if (!voiceEnabled) return;
+            try {
+                var AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                var ctx = new AudioCtx();
+                var osc = ctx.createOscillator();
+                var gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+
+                if (type === 'correct') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+                    osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.1);
+                    osc.frequency.setValueAtTime(783.99, ctx.currentTime + 0.2);
+                    gain.gain.setValueAtTime(0.15, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.45);
+                } else if (type === 'wrong') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(240, ctx.currentTime);
+                    osc.frequency.setValueAtTime(185, ctx.currentTime + 0.15);
+                    gain.gain.setValueAtTime(0.12, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.35);
+                } else {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(580, ctx.currentTime);
+                    gain.gain.setValueAtTime(0.08, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.12);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.12);
+                }
+            } catch (e) {}
+        }
+
+        function speakLoginGuide() {
+            speakText('Selamat datang di Gerbang Masuk Petualangan Dunia Matematika Kelas 6 SD karya ' + creatorProfile.name + '. Pilih karakter jagoanmu, ketik nama panggilan, pilih kelas, lalu tekan tombol Mulai Petualangan Belajar.');
+        }
+
+        function speakWelcomeGuide() {
+            speakText('Halo ' + currentStudent.name + '. Pilih salah satu dari 5 pulau materi untuk belajar dan bermain simulasi animasi, atau langsung masuk ke Kuis 25 Soal yang tingkat kesulitannya menyesuaikan jawabanmu secara otomatis.');
+        }
+
+        /* -----------------------------------------------------------
+           4. NAVIGASI TAB & DATA 5 MODUL PEMBELAJARAN KELAS 6 SD
+           ----------------------------------------------------------- */
+        function switchMainTab(tabName) {
+            playTone('click');
+            var tabs = ['home', 'materi', 'kuis', 'juara'];
+            for (var i = 0; i < tabs.length; i++) {
+                var t = tabs[i];
+                var btn = document.getElementById('tab-' + t);
+                var panel = document.getElementById('panel-' + t);
+                if (btn) {
+                    if (t === tabName) btn.classList.add('active');
+                    else btn.classList.remove('active');
+                }
+                if (panel) {
+                    if (t === tabName) panel.classList.remove('hidden-panel');
+                    else panel.classList.add('hidden-panel');
+                }
+            }
+            if (tabName === 'materi') resizeAndDrawSim();
+            if (tabName === 'juara') renderLeaderboard();
+            applyScrollRevealClasses();
+        }
+
+        function openModuleFromHome(idx) {
+            switchMainTab('materi');
+            selectModule(idx);
+        }
+
+        var MODULES = [
+            {
+                shortTitle: '1. Bilangan Bulat',
+                title: 'Pulau 1: Operasi Bilangan Bulat Positif & Negatif',
+                summary: 'Bilangan bulat terdiri atas bilangan bulat negatif (di sebelah kiri 0), bilangan nol (0), dan bilangan bulat positif (di sebelah kanan 0). Penjumlahan berarti melangkah maju ke kanan, sedangkan pengurangan atau bilangan negatif melangkah mundur ke kiri.',
+                commands: [
+                    'Klik tombol Maju (+1) atau Maju (+3) untuk menggerakkan robot ke arah bilangan positif (kanan).',
+                    'Klik tombol Mundur (-1) atau Mundur (-3) untuk menggerakkan robot ke arah bilangan negatif (kiri).',
+                    'Amati posisi angka berhenti robot pada garis bilangan -10 sampai +10 beserta keterangannya di bawah kanvas.'
+                ],
+                source: 'Sumber Referensi: Buku Siswa Matematika Kelas VI SD/MI, Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi RI (Bab 1: Bilangan Bulat).',
+                simTitle: '🤖 Simulasi Robot Garis Bilangan (-10 s.d. +10)'
+            },
+            {
+                shortTitle: '2. Pecahan & Desimal',
+                title: 'Pulau 2: Pecahan, Desimal, dan Persen',
+                summary: 'Pecahan menyatakan bagian dari keseluruhan yang sama besar (pembilang per penyebut). Pecahan dapat diubah menjadi bentuk desimal dengan membagi pembilang oleh penyebut, serta diubah menjadi persen (%) dengan mengalikan 100%.',
+                commands: [
+                    'Geser pengatur Potongan Diambil (Pembilang) untuk menentukan jumlah irisan pizza berwarna oranye.',
+                    'Geser pengatur Total Potongan (Penyebut) untuk membagi pizza menjadi 2 hingga 12 bagian sama besar.',
+                    'Perhatikan perubahan otomatis nilai Pecahan, Desimal, dan Persen di sisi kanan kanvas.'
+                ],
+                source: 'Sumber Referensi: Buku Matematika untuk SD/MI Kelas VI Kurikulum Merdeka, Kemendikbudristek (Bab 1: Pecahan dan Desimal).',
+                simTitle: '🍕 Simulasi Pizza Pecahan, Desimal & Persen'
+            },
+            {
+                shortTitle: '3. Lingkaran & π',
+                title: 'Pulau 3: Unsur, Keliling, dan Luas Lingkaran',
+                summary: 'Lingkaran memiliki titik pusat, jari-jari (r), dan diameter (d = 2 × r). Nilai konstanta Pi (π) menggunakan 22/7 jika jari-jari kelipatan 7, atau 3,14 untuk bilangan lainnya. Keliling = 2 × π × r dan Luas = π × r × r.',
+                commands: [
+                    'Geser pengatur Jari-jari Lingkaran (r) dari 3 cm hingga 14 cm untuk memperbesar atau memperkecil ukuran roda.',
+                    'Klik tombol Putar Roda 1 Keliling untuk menjalankan animasi roda menggelinding membentuk garis panjang keliling.',
+                    'Baca hasil perhitungan Diameter, Keliling, dan Luas lingkaran secara otomatis di bawah kanvas.'
+                ],
+                source: 'Sumber Referensi: Buku Senang Belajar Matematika Kelas VI SD/MI, Kemendikbud RI (Bab 2: Lingkaran).',
+                simTitle: '🎡 Simulasi Roda Menggelinding & Pengukur Keliling'
+            },
+            {
+                shortTitle: '4. Bangun Ruang',
+                title: 'Pulau 4: Volume Kubus & Balok Satuan 3D',
+                summary: 'Bangun ruang memiliki isi atau volume yang diukur dalam kubus satuan. Volume balok dihitung dengan mengalikan panjang × lebar × tinggi (V = p × l × t). Jika panjang, lebar, dan tingginya sama besar, bangun tersebut menjadi kubus (V = s × s × s).',
+                commands: [
+                    'Geser pengatur Panjang (p) untuk menambah deretan kubus ke arah depan kanan.',
+                    'Geser pengatur Lebar (l) untuk menambah deretan kubus ke arah depan kiri.',
+                    'Geser pengatur Tinggi (t) untuk menumpuk lapisan kubus ke atas hingga 5 tingkat.'
+                ],
+                source: 'Sumber Referensi: Buku Matematika Kelas VI SD/MI Kurikulum Merdeka, Kemendikbudristek (Bab 3: Kubus dan Balok).',
+                simTitle: '🧊 Simulasi Susunan Kubus Satuan 3D Isometrik'
+            },
+            {
+                shortTitle: '5. Statistika Data',
+                title: 'Pulau 5: Pengolahan Data (Mean, Median, Modus)',
+                summary: 'Dalam statistika kelas 6 SD: Mean adalah nilai rata-rata (jumlah seluruh data dibagi banyak data), Median adalah nilai tengah setelah data diurutkan dari terkecil ke terbesar, dan Modus adalah nilai yang paling sering muncul.',
+                commands: [
+                    'Klik tombol -10 atau +10 pada setiap nilai Ulangan 1 sampai Ulangan 5 untuk mengubah tinggi diagram batang.',
+                    'Klik tombol Acak Data Nilai jika ingin mencoba kombinasi nilai ulangan baru secara cepat.',
+                    'Amati perubahan nilai Mean (rata-rata), Median (nilai tengah), dan Modus secara langsung di bawah grafik.'
+                ],
+                source: 'Sumber Referensi: Buku Senang Belajar Matematika Kelas VI SD/MI, Kemendikbud RI (Bab 4: Statistika).',
+                simTitle: '📊 Simulasi Diagram Batang Mean, Median & Modus'
+            }
+        ];
+
+        function selectModule(idx) {
+            activeModuleIdx = idx;
+            var pills = document.getElementById('moduleSelectorPills');
+            if (pills) {
+                var pHtml = '';
+                for (var i = 0; i < MODULES.length; i++) {
+                    var cls = i === idx ? 'btn-toy btn-fire-gold' : 'btn-toy btn-sky';
+                    pHtml += '<button type="button" class="' + cls + '" style="padding:8px 12px; font-size:0.82rem;" onclick="selectModule(' + i + ')">' +
+                             MODULES[i].shortTitle + '</button>';
+                }
+                pills.innerHTML = pHtml;
+            }
+
+            var mod = MODULES[idx];
+            var cmdHtml = '';
+            for (var c = 0; c < mod.commands.length; c++) {
+                cmdHtml += '<li>' + mod.commands[c] + '</li>';
+            }
+
+            var detailBox = document.getElementById('moduleDetailBox');
+            if (detailBox) {
+                detailBox.innerHTML =
+                    '<h3 style="font-size:1.2rem; font-weight:900; color:#1e1b4b;">' + mod.title + '</h3>' +
+                    '<div class="info-callout">' +
+                        '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">' +
+                            '<strong style="color:#0369a1;">📖 Penjelasan Materi:</strong>' +
+                            '<button type="button" class="btn-toy btn-amber" style="padding:5px 10px; font-size:0.78rem;" onclick="speakCurrentModuleMateri()">🔊 Dengar Materi</button>' +
+                        '</div>' +
+                        '<p style="font-size:0.94rem; font-weight:700; color:#1e293b;">' + mod.summary + '</p>' +
+                    '</div>' +
+                    '<div class="command-box">' +
+                        '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">' +
+                            '<strong style="color:#854d0e;">🕹️ Cara Kerja Tombol &amp; Perintah Simulasi:</strong>' +
+                            '<button type="button" class="btn-toy btn-indigo" style="padding:5px 10px; font-size:0.78rem;" onclick="speakCurrentModuleCommands()">🔊 Dengar Cara Kerja</button>' +
+                        '</div>' +
+                        '<ol class="command-list">' + cmdHtml + '</ol>' +
+                    '</div>' +
+                    '<div class="source-box">📚 <strong>' + mod.source + '</strong></div>';
+            }
+
+            document.getElementById('simTitleText').textContent = mod.simTitle;
+            renderSimControls();
+            resizeAndDrawSim();
+        }
+
+        function speakCurrentModuleMateri() {
+            var mod = MODULES[activeModuleIdx];
+            speakText(mod.title + '. ' + mod.summary);
+        }
+
+        function speakCurrentModuleCommands() {
+            var mod = MODULES[activeModuleIdx];
+            speakText('Cara kerja perintah pada simulasi ini: ' + mod.commands.join(' '));
+        }
+
+        function renderSimControls() {
+            var box = document.getElementById('simControlsContainer');
+            if (!box) return;
+
+            if (activeModuleIdx === 0) {
+                box.innerHTML =
+                    '<button type="button" class="btn-toy btn-rose" onclick="moveRobot(-3)">⬅️ Mundur (-3)</button>' +
+                    '<button type="button" class="btn-toy btn-rose" onclick="moveRobot(-1)">⬅️ Mundur (-1)</button>' +
+                    '<button type="button" class="btn-toy btn-emerald" onclick="moveRobot(1)">Maju (+1) ➡️</button>' +
+                    '<button type="button" class="btn-toy btn-emerald" onclick="moveRobot(3)">Maju (+3) ➡️</button>';
+            } else if (activeModuleIdx === 1) {
+                box.innerHTML =
+                    '<div class="slider-group">' +
+                        '<label style="font-size:0.8rem; font-weight:900;">Potongan Diambil (Pembilang): <span id="lblFracNum">' + simState.fracNum + '</span></label>' +
+                        '<input type="range" min="1" max="' + simState.fracDen + '" value="' + simState.fracNum + '" oninput="updateFractionSim(this.value, null)">' +
+                    '</div>' +
+                    '<div class="slider-group">' +
+                        '<label style="font-size:0.8rem; font-weight:900;">Total Potongan (Penyebut): <span id="lblFracDen">' + simState.fracDen + '</span></label>' +
+                        '<input type="range" min="2" max="12" value="' + simState.fracDen + '" oninput="updateFractionSim(null, this.value)">' +
+                    '</div>';
+            } else if (activeModuleIdx === 2) {
+                box.innerHTML =
+                    '<div class="slider-group">' +
+                        '<label style="font-size:0.8rem; font-weight:900;">Jari-jari Lingkaran (r): <span id="lblCircleR">' + simState.circleR + '</span> cm</label>' +
+                        '<input type="range" min="3" max="14" value="' + simState.circleR + '" oninput="updateCircleSim(this.value)">' +
+                    '</div>' +
+                    '<button type="button" class="btn-toy btn-fire-gold" onclick="startWheelRoll()">🎡 Putar Roda 1 Keliling</button>';
+            } else if (activeModuleIdx === 3) {
+                box.innerHTML =
+                    '<div class="slider-group"><label style="font-size:0.78rem; font-weight:900;">Panjang (p): <span id="lblBoxP">' + simState.boxP + '</span></label><input type="range" min="1" max="5" value="' + simState.boxP + '" oninput="updateBoxSim(\'p\', this.value)"></div>' +
+                    '<div class="slider-group"><label style="font-size:0.78rem; font-weight:900;">Lebar (l): <span id="lblBoxL">' + simState.boxL + '</span></label><input type="range" min="1" max="5" value="' + simState.boxL + '" oninput="updateBoxSim(\'l\', this.value)"></div>' +
+                    '<div class="slider-group"><label style="font-size:0.78rem; font-weight:900;">Tinggi (t): <span id="lblBoxT">' + simState.boxT + '</span></label><input type="range" min="1" max="5" value="' + simState.boxT + '" oninput="updateBoxSim(\'t\', this.value)"></div>';
+            } else if (activeModuleIdx === 4) {
+                var html = '';
+                for (var i = 0; i < 5; i++) {
+                    html += '<div style="background:#fff; border:2px solid #cbd5e1; border-radius:12px; padding:6px 10px; text-align:center;">' +
+                            '<div style="font-size:0.75rem; font-weight:900;">Ulangan ' + (i + 1) + ': ' + simState.statScores[i] + '</div>' +
+                            '<div style="display:flex; gap:4px; justify-content:center; margin-top:4px;">' +
+                            '<button type="button" class="btn-toy btn-rose" style="padding:3px 9px; font-size:0.78rem;" onclick="adjustStat(' + i + ', -10)">-10</button>' +
+                            '<button type="button" class="btn-toy btn-emerald" style="padding:3px 9px; font-size:0.78rem;" onclick="adjustStat(' + i + ', 10)">+10</button>' +
+                            '</div></div>';
+                }
+                html += '<button type="button" class="btn-toy btn-fire-gold" onclick="randomizeStats()">🎲 Acak Data Nilai</button>';
+                box.innerHTML = html;
+            }
+        }
+
+        function resetCurrentSimulation() {
+            playTone('click');
+            simState.robotPos = 0;
+            simState.robotTarget = 0;
+            simState.fracNum = 3;
+            simState.fracDen = 8;
+            simState.circleR = 7;
+            simState.wheelRollProgress = 0;
+            simState.wheelRolling = false;
+            simState.boxP = 3;
+            simState.boxL = 2;
+            simState.boxT = 2;
+            simState.statScores = [80, 90, 80, 70, 100];
+            renderSimControls();
+            resizeAndDrawSim();
+        }
+
+        function moveRobot(delta) {
+            playTone('click');
+            var next = simState.robotTarget + delta;
+            if (next > 10) next = 10;
+            if (next < -10) next = -10;
+            simState.robotTarget = next;
+        }
+
+        function updateFractionSim(num, den) {
+            if (den !== null) {
+                simState.fracDen = parseInt(den, 10);
+                if (simState.fracNum > simState.fracDen) simState.fracNum = simState.fracDen;
+                renderSimControls();
+            }
+            if (num !== null) {
+                simState.fracNum = parseInt(num, 10);
+                var lbl = document.getElementById('lblFracNum');
+                if (lbl) lbl.textContent = simState.fracNum;
+            }
+            resizeAndDrawSim();
+        }
+
+        function updateCircleSim(r) {
+            simState.circleR = parseInt(r, 10);
+            simState.wheelRollProgress = 0;
+            simState.wheelRolling = false;
+            var lbl = document.getElementById('lblCircleR');
+            if (lbl) lbl.textContent = simState.circleR;
+            resizeAndDrawSim();
+        }
+
+        function startWheelRoll() {
+            playTone('click');
+            simState.wheelRollProgress = 0;
+            simState.wheelRolling = true;
+        }
+
+        function updateBoxSim(axis, val) {
+            var v = parseInt(val, 10);
+            if (axis === 'p') { simState.boxP = v; document.getElementById('lblBoxP').textContent = v; }
+            if (axis === 'l') { simState.boxL = v; document.getElementById('lblBoxL').textContent = v; }
+            if (axis === 't') { simState.boxT = v; document.getElementById('lblBoxT').textContent = v; }
+            resizeAndDrawSim();
+        }
+
+        function adjustStat(idx, diff) {
+            playTone('click');
+            var nv = simState.statScores[idx] + diff;
+            if (nv < 40) nv = 40;
+            if (nv > 100) nv = 100;
+            simState.statScores[idx] = nv;
+            renderSimControls();
+            resizeAndDrawSim();
+        }
+
+        function randomizeStats() {
+            playTone('click');
+            var pool = [60, 70, 75, 80, 85, 90, 95, 100];
+            for (var i = 0; i < 5; i++) {
+                simState.statScores[i] = pool[Math.floor(Math.random() * pool.length)];
+            }
+            renderSimControls();
+            resizeAndDrawSim();
+        }
+
+        function speakSimResult() {
+            var txt = document.getElementById('simLiveReadout').textContent;
+            speakText(txt);
+        }
+
+        function resizeAndDrawSim() {
+            var canvas = document.getElementById('mathSimCanvas');
+            if (!canvas) return;
+            var parent = canvas.parentElement;
+            if (parent) {
+                canvas.width = parent.clientWidth || 600;
+                canvas.height = parent.clientHeight || 255;
+            }
+            drawSimulationFrame();
+        }
+
+        function drawSimulationFrame() {
+            var canvas = document.getElementById('mathSimCanvas');
+            if (!canvas) return;
+            var ctx = canvas.getContext('2d');
+            var w = canvas.width;
+            var h = canvas.height;
+            ctx.clearRect(0, 0, w, h);
+
+            var readout = document.getElementById('simLiveReadout');
+
+            if (activeModuleIdx === 0) {
+                simState.robotPos += (simState.robotTarget - simState.robotPos) * 0.18;
+                var lineY = h * 0.68;
+                var margin = 28;
+                var stepW = (w - margin * 2) / 20;
+
+                ctx.strokeStyle = '#334155';
+                ctx.lineWidth = 4;
+                ctx.beginPath();
+                ctx.moveTo(margin - 10, lineY);
+                ctx.lineTo(w - margin + 10, lineY);
+                ctx.stroke();
+
+                ctx.font = 'bold 12px sans-serif';
+                ctx.textAlign = 'center';
+                for (var n = -10; n <= 10; n++) {
+                    var x = margin + (n + 10) * stepW;
+                    ctx.strokeStyle = n === 0 ? '#ef4444' : '#64748b';
+                    ctx.lineWidth = n === 0 ? 3 : 2;
+                    ctx.beginPath();
+                    ctx.moveTo(x, lineY - 8);
+                    ctx.lineTo(x, lineY + 8);
+                    ctx.stroke();
+
+                    ctx.fillStyle = n < 0 ? '#e11d48' : (n > 0 ? '#059669' : '#1e1b4b');
+                    ctx.fillText(String(n), x, lineY + 24);
+                }
+
+                var rx = margin + (simState.robotPos + 10) * stepW;
+                var ry = lineY - 46;
+                ctx.fillStyle = '#4f46e5';
+                ctx.fillRect(rx - 16, ry, 32, 30);
+                ctx.fillStyle = '#facc15';
+                ctx.fillRect(rx - 10, ry + 7, 6, 6);
+                ctx.fillRect(rx + 4, ry + 7, 6, 6);
+                ctx.fillStyle = '#1e1b4b';
+                ctx.fillRect(rx - 8, ry + 30, 6, 12);
+                ctx.fillRect(rx + 2, ry + 30, 6, 12);
+
+                if (readout) {
+                    var posInt = Math.round(simState.robotTarget);
+                    var jenis = posInt < 0 ? 'Bilangan Bulat Negatif' : (posInt > 0 ? 'Bilangan Bulat Positif' : 'Titik Nol (Netral)');
+                    readout.textContent = 'Posisi Robot Saat Ini: ' + posInt + ' (' + jenis + ').';
+                }
+            } else if (activeModuleIdx === 1) {
+                var cx = w * 0.35;
+                var cy = h * 0.5;
+                var rad = Math.min(w * 0.25, h * 0.38);
+                var sliceAngle = (Math.PI * 2) / simState.fracDen;
+
+                for (var s = 0; s < simState.fracDen; s++) {
+                    var a1 = -Math.PI / 2 + s * sliceAngle;
+                    var a2 = a1 + sliceAngle;
+                    ctx.beginPath();
+                    ctx.moveTo(cx, cy);
+                    ctx.arc(cx, cy, rad, a1, a2);
+                    ctx.closePath();
+                    ctx.fillStyle = s < simState.fracNum ? '#f97316' : '#fef3c7';
+                    ctx.fill();
+                    ctx.strokeStyle = '#9a3412';
+                    ctx.lineWidth = 2.5;
+                    ctx.stroke();
+                }
+
+                var dec = (simState.fracNum / simState.fracDen).toFixed(2);
+                var pct = Math.round((simState.fracNum / simState.fracDen) * 100);
+                ctx.fillStyle = '#1e1b4b';
+                ctx.font = 'bold 18px sans-serif';
+                ctx.textAlign = 'left';
+                ctx.fillText('Pecahan: ' + simState.fracNum + '/' + simState.fracDen, w * 0.62, h * 0.35);
+                ctx.fillStyle = '#0284c7';
+                ctx.fillText('Desimal: ' + dec, w * 0.62, h * 0.52);
+                ctx.fillStyle = '#059669';
+                ctx.fillText('Persen: ' + pct + '%', w * 0.62, h * 0.69);
+
+                if (readout) {
+                    readout.textContent = 'Pecahan ' + simState.fracNum + '/' + simState.fracDen + ' sama dengan desimal ' + dec + ' atau ' + pct + '%.';
+                }
+            } else if (activeModuleIdx === 2) {
+                if (simState.wheelRolling) {
+                    simState.wheelRollProgress += 0.015;
+                    if (simState.wheelRollProgress >= 1) {
+                        simState.wheelRollProgress = 1;
+                        simState.wheelRolling = false;
+                    }
+                }
+                var rPx = 22 + simState.circleR * 2.2;
+                var startX = 65;
+                var endX = w - 65;
+                var wheelX = startX + (endX - startX) * simState.wheelRollProgress;
+                var groundY = h * 0.74;
+                var wheelY = groundY - rPx;
+
+                ctx.strokeStyle = '#94a3b8';
+                ctx.lineWidth = 4;
+                ctx.beginPath();
+                ctx.moveTo(startX, groundY);
+                ctx.lineTo(endX, groundY);
+                ctx.stroke();
+
+                ctx.strokeStyle = '#e11d48';
+                ctx.lineWidth = 6;
+                ctx.beginPath();
+                ctx.moveTo(startX, groundY);
+                ctx.lineTo(wheelX, groundY);
+                ctx.stroke();
+
+                ctx.save();
+                ctx.translate(wheelX, wheelY);
+                ctx.rotate(simState.wheelRollProgress * Math.PI * 2);
+                ctx.beginPath();
+                ctx.arc(0, 0, rPx, 0, Math.PI * 2);
+                ctx.fillStyle = '#bae6fd';
+                ctx.fill();
+                ctx.strokeStyle = '#0284c7';
+                ctx.lineWidth = 4;
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.lineTo(rPx, 0);
+                ctx.strokeStyle = '#e11d48';
+                ctx.lineWidth = 3;
+                ctx.stroke();
+                ctx.restore();
+
+                var piVal = simState.circleR % 7 === 0 ? (22 / 7) : 3.14;
+                var piLabel = simState.circleR % 7 === 0 ? '22/7' : '3,14';
+                var kel = (2 * piVal * simState.circleR).toFixed(2);
+                var luas = (piVal * simState.circleR * simState.circleR).toFixed(2);
+                if (readout) {
+                    readout.textContent = 'r = ' + simState.circleR + ' cm (π = ' + piLabel + ') | Diameter d = ' + (simState.circleR * 2) + ' cm | Keliling = ' + kel + ' cm | Luas = ' + luas + ' cm².';
+                }
+            } else if (activeModuleIdx === 3) {
+                var size = 20;
+                var originX = w * 0.45;
+                var originY = h * 0.75;
+                var colorsTop = ['#fde047', '#6ee7b7', '#93c5fd', '#fca5a5', '#d8b4fe'];
+
+                for (var z = 0; z < simState.boxT; z++) {
+                    for (var y = 0; y < simState.boxL; y++) {
+                        for (var x = 0; x < simState.boxP; x++) {
+                            var isoX = originX + (x - y) * size * 0.86;
+                            var isoY = originY + (x + y) * size * 0.45 - z * size * 0.85;
+                            var col = colorsTop[z % colorsTop.length];
+
+                            ctx.beginPath();
+                            ctx.moveTo(isoX, isoY - size * 0.5);
+                            ctx.lineTo(isoX + size * 0.86, isoY);
+                            ctx.lineTo(isoX, isoY + size * 0.5);
+                            ctx.lineTo(isoX - size * 0.86, isoY);
+                            ctx.closePath();
+                            ctx.fillStyle = col;
+                            ctx.fill();
+                            ctx.strokeStyle = '#1e293b';
+                            ctx.lineWidth = 1.5;
+                            ctx.stroke();
+
+                            ctx.beginPath();
+                            ctx.moveTo(isoX - size * 0.86, isoY);
+                            ctx.lineTo(isoX, isoY + size * 0.5);
+                            ctx.lineTo(isoX, isoY + size * 1.35);
+                            ctx.lineTo(isoX - size * 0.86, isoY + size * 0.85);
+                            ctx.closePath();
+                            ctx.fillStyle = '#38bdf8';
+                            ctx.fill();
+                            ctx.stroke();
+
+                            ctx.beginPath();
+                            ctx.moveTo(isoX + size * 0.86, isoY);
+                            ctx.lineTo(isoX, isoY + size * 0.5);
+                            ctx.lineTo(isoX, isoY + size * 1.35);
+                            ctx.lineTo(isoX + size * 0.86, isoY + size * 0.85);
+                            ctx.closePath();
+                            ctx.fillStyle = '#0284c7';
+                            ctx.fill();
+                            ctx.stroke();
+                        }
+                    }
+                }
+                var vol = simState.boxP * simState.boxL * simState.boxT;
+                var bentuk = (simState.boxP === simState.boxL && simState.boxL === simState.boxT) ? 'Kubus Sempurna' : 'Balok';
+                if (readout) {
+                    readout.textContent = 'Bentuk: ' + bentuk + ' (' + simState.boxP + ' × ' + simState.boxL + ' × ' + simState.boxT + ') = ' + vol + ' Kubus Satuan.';
+                }
+            } else if (activeModuleIdx === 4) {
+                var scores = simState.statScores;
+                var barColors = ['#fb7185', '#facc15', '#34d399', '#38bdf8', '#a78bfa'];
+                var pad = 45;
+                var slotW = (w - pad * 2) / 5;
+                var baseLine = h - 34;
+
+                ctx.strokeStyle = '#64748b';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(pad, baseLine);
+                ctx.lineTo(w - pad, baseLine);
+                ctx.stroke();
+
+                var sum = 0;
+                for (var b = 0; b < 5; b++) {
+                    var val = scores[b];
+                    sum += val;
+                    var barH = (val / 100) * (h - 75);
+                    var bx = pad + b * slotW + slotW * 0.2;
+                    var bw = slotW * 0.6;
+                    var by = baseLine - barH;
+
+                    ctx.fillStyle = barColors[b];
+                    ctx.fillRect(bx, by, bw, barH);
+                    ctx.strokeStyle = '#1e293b';
+                    ctx.strokeRect(bx, by, bw, barH);
+
+                    ctx.fillStyle = '#1e1b4b';
+                    ctx.font = 'bold 12px sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(String(val), bx + bw / 2, by - 6);
+                    ctx.fillText('U' + (b + 1), bx + bw / 2, baseLine + 16);
+                }
+
+                var mean = (sum / 5).toFixed(1);
+                var sorted = scores.slice().sort(function (a, b) { return a - b; });
+                var median = sorted[2];
+                var freq = {};
+                var modus = scores[0];
+                var maxF = 0;
+                for (var m = 0; m < scores.length; m++) {
+                    var v = scores[m];
+                    freq[v] = (freq[v] || 0) + 1;
+                    if (freq[v] > maxF) { maxF = freq[v]; modus = v; }
+                }
+                var modusStr = maxF > 1 ? String(modus) + ' (muncul ' + maxF + 'x)' : 'Semua muncul 1x';
+                if (readout) {
+                    readout.textContent = 'Mean (Rata-rata): ' + mean + ' | Median (Nilai Tengah): ' + median + ' | Modus: ' + modusStr;
+                }
+            }
+        }
+
+        function startSimLoop() {
+            function tick() {
+                if (activeModuleIdx === 0 || (activeModuleIdx === 2 && simState.wheelRolling)) {
+                    drawSimulationFrame();
+                }
+                requestAnimationFrame(tick);
+            }
+            requestAnimationFrame(tick);
+        }
+
+        /* -----------------------------------------------------------
+           6. BANK SOAL ADAPTIF 25 SOAL (LEVEL 1 MUDAH -> LEVEL 3 SULIT)
+           ----------------------------------------------------------- */
+        var QUESTION_BANK = {
+            1: [
+                { topic: 'Bilangan Bulat', q: 'Suhu di puncak gunung pada pagi hari adalah -4°C, lalu siang hari naik 9°C. Berapa suhu di puncak gunung sekarang?', opts: ['5°C', '-13°C', '13°C', '-5°C'], ans: 0, hint: 'Mulai dari -4 pada garis bilangan, lalu melangkah maju ke kanan sebanyak 9 langkah (-4 + 9).', exp: '-4 + 9 = 5°C. Melangkah 9 satuan ke kanan dari -4 berhenti di angka positif 5.' },
+                { topic: 'Bilangan Bulat', q: 'Hasil dari 12 + (-7) adalah ...', opts: ['5', '-5', '19', '-19'], ans: 0, hint: 'Menjumlahkan dengan bilangan negatif sama artinya dengan mengurangkan: 12 - 7.', exp: '12 + (-7) = 12 - 7 = 5.' },
+                { topic: 'Pecahan & Desimal', q: 'Bentuk desimal dari pecahan 3/4 adalah ...', opts: ['0,75', '0,34', '0,25', '0,50'], ans: 0, hint: 'Kalikan pembilang dan penyebut dengan 25 agar penyebut menjadi 100 (75/100).', exp: '3/4 = (3 × 25)/(4 × 25) = 75/100 = 0,75.' },
+                { topic: 'Pecahan & Desimal', q: 'Bentuk persen dari pecahan 1/2 adalah ...', opts: ['50%', '20%', '12%', '25%'], ans: 0, hint: 'Setengah bagian dari 100% adalah 100% dibagi 2.', exp: '1/2 × 100% = 50%.' },
+                { topic: 'Lingkaran', q: 'Jika jari-jari sebuah roda sepeda adalah 14 cm, berapa panjang diameternya?', opts: ['28 cm', '7 cm', '21 cm', '44 cm'], ans: 0, hint: 'Diameter (d) panjangnya selalu 2 kali jari-jari (r).', exp: 'Diameter = 2 × r = 2 × 14 cm = 28 cm.' },
+                { topic: 'Lingkaran', q: 'Keliling lingkaran dengan jari-jari 7 cm (π = 22/7) adalah ...', opts: ['44 cm', '22 cm', '154 cm', '14 cm'], ans: 0, hint: 'Gunakan rumus Keliling = 2 × 22/7 × 7.', exp: 'K = 2 × (22/7) × 7 = 2 × 22 = 44 cm.' },
+                { topic: 'Bangun Ruang', q: 'Sebuah kubus memiliki panjang rusuk 5 cm. Berapa volume kubus tersebut?', opts: ['125 cm³', '25 cm³', '15 cm³', '150 cm³'], ans: 0, hint: 'Volume kubus = rusuk × rusuk × rusuk (5 × 5 × 5).', exp: 'V = 5 × 5 × 5 = 125 cm³.' },
+                { topic: 'Bangun Ruang', q: 'Berapa jumlah titik sudut pada bangun ruang balok?', opts: ['8 titik sudut', '6 titik sudut', '12 titik sudut', '4 titik sudut'], ans: 0, hint: 'Hitung pojok atas balok (4) ditambah pojok bawah balok (4).', exp: 'Balok memiliki 8 titik sudut, 12 rusuk, dan 6 sisi.' },
+                { topic: 'Statistika', q: 'Data nilai kuis Budi: 70, 80, 80, 90, 100. Berapa Modus (nilai yang paling sering muncul)?', opts: ['80', '70', '90', '100'], ans: 0, hint: 'Cari angka yang muncul lebih dari satu kali pada daftar nilai tersebut.', exp: 'Nilai 80 muncul sebanyak 2 kali, sedangkan nilai lain hanya 1 kali. Jadi Modusnya adalah 80.' },
+                { topic: 'Statistika', q: 'Berapa nilai tengah (Median) dari data terurut: 6, 7, 8, 9, 10?', opts: ['8', '7', '9', '7,5'], ans: 0, hint: 'Karena ada 5 angka yang sudah urut, ambil angka tepat di urutan ke-3.', exp: 'Data urutan ke-3 dari 5 data terurut adalah 8.' }
+            ],
+            2: [
+                { topic: 'Bilangan Bulat', q: 'Hasil dari (-8) × 6 + 18 adalah ...', opts: ['-30', '66', '-66', '30'], ans: 0, hint: 'Kerjakan perkalian (-8) × 6 terlebih dahulu (-48), baru ditambah 18.', exp: '(-8) × 6 = -48. Lalu -48 + 18 = -30.' },
+                { topic: 'Bilangan Bulat', q: 'Hasil dari 45 - (-15) adalah ...', opts: ['60', '30', '-60', '-30'], ans: 0, hint: 'Tanda kurang bertemu tanda negatif berubah menjadi penjumlahan (+).', exp: '45 - (-15) = 45 + 15 = 60.' },
+                { topic: 'Pecahan & Desimal', q: 'Hasil penjumlahan 2/5 + 0,4 adalah ...', opts: ['0,8', '0,6', '0,42', '0,9'], ans: 0, hint: 'Ubah 2/5 menjadi desimal terlebih dahulu (2/5 = 4/10 = 0,4), lalu jumlahkan.', exp: '2/5 = 0,4. Maka 0,4 + 0,4 = 0,8.' },
+                { topic: 'Pecahan & Desimal', q: 'Ibu membeli 2,5 kg gula dan digunakan 3/4 kg untuk membuat kue. Sisa gula Ibu adalah ...', opts: ['1,75 kg', '2,25 kg', '1,25 kg', '1,50 kg'], ans: 0, hint: 'Ingat bahwa 3/4 kg = 0,75 kg. Kurangkan 2,50 - 0,75.', exp: '2,50 - 0,75 = 1,75 kg.' },
+                { topic: 'Lingkaran', q: 'Luas lingkaran dengan jari-jari 14 cm (π = 22/7) adalah ...', opts: ['616 cm²', '88 cm²', '308 cm²', '154 cm²'], ans: 0, hint: 'Gunakan rumus Luas = 22/7 × 14 × 14.', exp: 'L = (22/7) × 14 × 14 = 22 × 2 × 14 = 616 cm².' },
+                { topic: 'Lingkaran', q: 'Sebuah taman berbentuk lingkaran berdiameter 20 m. Berapa keliling taman tersebut (π = 3,14)?', opts: ['62,8 m', '31,4 m', '314 m', '125,6 m'], ans: 0, hint: 'Keliling = π × diameter = 3,14 × 20.', exp: 'K = 3,14 × 20 = 62,8 meter.' },
+                { topic: 'Bangun Ruang', q: 'Sebuah balok berukuran panjang 10 cm, lebar 6 cm, dan tinggi 5 cm. Berapa volumenya?', opts: ['300 cm³', '150 cm³', '60 cm³', '21 cm³'], ans: 0, hint: 'Kalikan ketiga ukurannya: p × l × t = 10 × 6 × 5.', exp: 'V = 10 × 6 × 5 = 300 cm³.' },
+                { topic: 'Bangun Ruang', q: 'Luas permukaan kubus yang memiliki panjang rusuk 6 cm adalah ...', opts: ['216 cm²', '36 cm²', '144 cm²', '72 cm²'], ans: 0, hint: 'Kubus memiliki 6 sisi persegi. Hitung 6 × (rusuk × rusuk).', exp: 'Luas permukaan = 6 × 6² = 6 × 36 = 216 cm².' },
+                { topic: 'Statistika', q: 'Nilai ulangan Matematika Siti: 80, 90, 75, 85, 95. Berapa nilai rata-rata (Mean) Siti?', opts: ['85', '80', '90', '82'], ans: 0, hint: 'Jumlahkan semua nilai (425), lalu bagi dengan 5.', exp: '(80 + 90 + 75 + 85 + 95) ÷ 5 = 425 ÷ 5 = 85.' },
+                { topic: 'Statistika', q: 'Tentukan Median dari data: 14, 10, 18, 12, 16, 20.', opts: ['15', '14', '16', '12'], ans: 0, hint: 'Urutkan dulu: 10, 12, 14, 16, 18, 20. Lalu cari rata-rata dua angka tengah (14 dan 16).', exp: 'Data urut: 10, 12, 14, 16, 18, 20. Median = (14 + 16) ÷ 2 = 15.' }
+            ],
+            3: [
+                { topic: 'Bilangan Bulat', q: 'Dalam lomba matematika, jawaban benar diberi skor +4, salah -2, dan tidak dijawab -1. Dari 30 soal, Raka menjawab benar 22 soal dan salah 5 soal. Berapa total skor Raka?', opts: ['75', '78', '88', '73'], ans: 0, hint: 'Soal tidak dijawab = 30 - (22 + 5) = 3 soal. Hitung (22×4) + (5×-2) + (3×-1).', exp: '(22 × 4) + (5 × -2) + (3 × -1) = 88 - 10 - 3 = 75.' },
+                { topic: 'Bilangan Bulat', q: 'Hasil dari (-36) : 4 - (-15) × 2 adalah ...', opts: ['21', '-39', '39', '-21'], ans: 0, hint: 'Hitung (-36 : 4) = -9 dan (-15 × 2) = -30. Lalu -9 - (-30) = -9 + 30.', exp: '-9 - (-30) = -9 + 30 = 21.' },
+                { topic: 'Pecahan & Desimal', q: 'Harga sebuah tas Rp200.000,00 mendapat diskon 25%. Berapa uang yang harus dibayar?', opts: ['Rp150.000,00', 'Rp175.000,00', 'Rp50.000,00', 'Rp125.000,00'], ans: 0, hint: 'Diskon 25% = 1/4 dari Rp200.000 = Rp50.000. Kurangkan harga awal dengan diskon.', exp: 'Diskon = 25% × 200.000 = 50.000. Harga bayar = 200.000 - 50.000 = Rp150.000,00.' },
+                { topic: 'Lingkaran', q: 'Sebuah roda berjari-jari 21 cm berputar sebanyak 100 kali. Berapa meter jarak yang ditempuh roda tersebut (π = 22/7)?', opts: ['132 meter', '13,2 meter', '66 meter', '1.320 meter'], ans: 0, hint: 'Hitung keliling roda dalam cm (2 × 22/7 × 21 = 132 cm), kalikan 100, lalu ubah cm ke meter (÷ 100).', exp: 'K = 2 × (22/7) × 21 = 132 cm. Jarak 100 putaran = 13.200 cm = 132 meter.' },
+                { topic: 'Lingkaran', q: 'Luas setengah lingkaran yang memiliki diameter 28 cm (π = 22/7) adalah ...', opts: ['308 cm²', '616 cm²', '154 cm²', '44 cm²'], ans: 0, hint: 'Jari-jari r = 28 ÷ 2 = 14 cm. Hitung 1/2 × 22/7 × 14 × 14.', exp: 'r = 14 cm. Luas 1/2 lingkaran = 1/2 × (22/7) × 14 × 14 = 308 cm².' },
+                { topic: 'Bangun Ruang', q: 'Sebuah akuarium berbentuk balok berukuran 50 cm × 30 cm × 40 cm diisi air hingga 3/4 bagian. Berapa liter volume air di dalamnya?', opts: ['45 liter', '60 liter', '45.000 liter', '30 liter'], ans: 0, hint: 'Volume penuh = 60.000 cm³ = 60 liter. Kalikan 3/4 × 60 liter.', exp: 'V penuh = 50 × 30 × 40 = 60.000 cm³ = 60 liter. Air = 3/4 × 60 = 45 liter.' },
+                { topic: 'Statistika', q: 'Rata-rata nilai 4 siswa adalah 80. Jika nilai Andi digabungkan, rata-rata 5 siswa menjadi 82. Berapa nilai Andi?', opts: ['90', '84', '88', '92'], ans: 0, hint: 'Jumlah nilai 5 siswa (5 × 82 = 410) dikurangi jumlah nilai 4 siswa (4 × 80 = 320).', exp: '(5 × 82) - (4 × 80) = 410 - 320 = 90.' }
+            ]
+        };
+
+        var quizState = {
+            total: 25,
+            currentNum: 1,
+            level: 1,
+            maxLevel: 1,
+            streakCorrect: 0,
+            score: 0,
+            correctCount: 0,
+            used: { 1: [], 2: [], 3: [] },
+            activeQ: null,
+            selectedIdx: null,
+            answered: false
+        };
+
+        function loadCurrentQuestion() {
+            var pool = QUESTION_BANK[quizState.level];
+            if (quizState.used[quizState.level].length >= pool.length) {
+                quizState.used[quizState.level] = [];
+            }
+            var avail = [];
+            for (var i = 0; i < pool.length; i++) {
+                if (quizState.used[quizState.level].indexOf(i) === -1) avail.push(i);
+            }
+            var pick = avail[Math.floor(Math.random() * avail.length)];
+            quizState.used[quizState.level].push(pick);
+
+            var rawQ = pool[pick];
+            var paired = [];
+            for (var j = 0; j < rawQ.opts.length; j++) {
+                paired.push({ text: rawQ.opts[j], isRight: j === rawQ.ans });
+            }
+            paired.sort(function () { return Math.random() - 0.5; });
+
+            quizState.activeQ = {
+                topic: rawQ.topic,
+                q: rawQ.q,
+                opts: paired,
+                hint: rawQ.hint,
+                exp: rawQ.exp
+            };
+            quizState.selectedIdx = null;
+            quizState.answered = false;
+
+            document.getElementById('quizNumberText').textContent = quizState.currentNum;
+            document.getElementById('quizScoreText').textContent = quizState.score;
+            document.getElementById('quizCorrectText').textContent = quizState.correctCount;
+            document.getElementById('quizProgressFill').style.width = ((quizState.currentNum / quizState.total) * 100) + '%';
+
+            var lvlText = quizState.level === 1 ? '⭐ Level 1 (Mudah)' : (quizState.level === 2 ? '⭐⭐ Level 2 (Menengah)' : '⭐⭐⭐ Level 3 (Tantangan)');
+            document.getElementById('quizLevelBadge').textContent = lvlText;
+            document.getElementById('quizTopicBadge').textContent = 'Topik: ' + quizState.activeQ.topic;
+            document.getElementById('quizQuestionText').textContent = quizState.currentNum + '. ' + quizState.activeQ.q;
+            document.getElementById('quizHintText').textContent = quizState.activeQ.hint;
+
+            document.getElementById('quizHintBox').classList.add('hidden-panel');
+            document.getElementById('quizFeedbackBox').classList.add('hidden-panel');
+            document.getElementById('btnSubmitAnswer').classList.remove('hidden-panel');
+            document.getElementById('btnNextQuestion').classList.add('hidden-panel');
+
+            var optBox = document.getElementById('quizOptionsContainer');
+            var letters = ['A', 'B', 'C', 'D'];
+            var optHtml = '';
+            for (var k = 0; k < paired.length; k++) {
+                optHtml += '<button type="button" id="optBtn-' + k + '" class="btn-toy option-btn" onclick="selectQuizOption(' + k + ')">' +
+                           '<strong>' + letters[k] + '.</strong>&nbsp;' + paired[k].text + '</button>';
+            }
+            optBox.innerHTML = optHtml;
+        }
+
+        function selectQuizOption(idx) {
+            if (quizState.answered) return;
+            playTone('click');
+            quizState.selectedIdx = idx;
+            for (var i = 0; i < 4; i++) {
+                var btn = document.getElementById('optBtn-' + i);
+                if (btn) {
+                    if (i === idx) btn.classList.add('selected');
+                    else btn.classList.remove('selected');
+                }
+            }
+        }
+
+        function toggleHintBox() {
+            playTone('click');
+            var box = document.getElementById('quizHintBox');
+            if (box) box.classList.toggle('hidden-panel');
+        }
+
+        function speakCurrentQuestion() {
+            if (!quizState.activeQ) return;
+            speakText('Soal nomor ' + quizState.currentNum + '. ' + quizState.activeQ.q);
+        }
+
+        function speakHint() {
+            if (!quizState.activeQ) return;
+            speakText('Bantuan cara kerja: ' + quizState.activeQ.hint);
+        }
+
+        function speakExplanation() {
+            if (!quizState.activeQ) return;
+            speakText('Pembahasan: ' + quizState.activeQ.exp);
+        }
+
+        function submitQuizAnswer() {
+            if (quizState.answered) return;
+            if (quizState.selectedIdx === null) {
+                speakText('Silakan pilih salah satu jawaban A, B, C, atau D terlebih dahulu ya!');
+                return;
+            }
+            quizState.answered = true;
+
+            var chosen = quizState.activeQ.opts[quizState.selectedIdx];
+            var fbBox = document.getElementById('quizFeedbackBox');
+            var fbTitle = document.getElementById('feedbackTitleText');
+            var fbExp = document.getElementById('feedbackExplanationText');
+            var banner = document.getElementById('adaptiveBannerText');
+
+            for (var i = 0; i < quizState.activeQ.opts.length; i++) {
+                var btn = document.getElementById('optBtn-' + i);
+                if (!btn) continue;
+                btn.classList.remove('selected');
+                if (quizState.activeQ.opts[i].isRight) btn.classList.add('correct');
+                else if (i === quizState.selectedIdx) btn.classList.add('wrong');
+            }
+
+            if (chosen.isRight) {
+                playTone('correct');
+                launchConfetti();
+                var pts = quizState.level * 10;
+                quizState.score += pts;
+                quizState.correctCount += 1;
+                quizState.streakCorrect += 1;
+
+                fbBox.className = 'feedback-panel feedback-correct';
+                fbTitle.textContent = '🎉 Hebat! Jawaban Kamu Benar (+' + pts + ' Poin)';
+
+                if (quizState.streakCorrect >= 2 && quizState.level < 3) {
+                    quizState.level += 1;
+                    quizState.streakCorrect = 0;
+                    if (quizState.level > quizState.maxLevel) quizState.maxLevel = quizState.level;
+                    banner.textContent = '🚀 Keren! Karena kamu benar berturut-turut, soal berikutnya naik ke Level ' + quizState.level + ' yang lebih menantang!';
+                } else {
+                    banner.textContent = '✨ Pertahankan! Jawab benar berturut-turut untuk naik tingkat kesulitan.';
+                }
+                speakText('Benar sekali! ' + quizState.activeQ.exp);
+            } else {
+                playTone('wrong');
+                quizState.streakCorrect = 0;
+                fbBox.className = 'feedback-panel feedback-wrong';
+                fbTitle.textContent = '💡 Belum Tepat, Ayo Pelajari Pembahasannya!';
+
+                if (quizState.level > 1) {
+                    quizState.level -= 1;
+                    banner.textContent = '🤝 Jangan khawatir! Soal berikutnya otomatis diturunkan ke Level ' + quizState.level + ' yang lebih mudah agar kamu makin paham.';
+                } else {
+                    banner.textContent = '🤝 Tenang saja! Kamu tetap di Level 1 (Mudah). Gunakan tombol Bantuan Cara Kerja jika butuh petunjuk.';
+                }
+                speakText('Belum tepat. Pembahasannya adalah: ' + quizState.activeQ.exp);
+            }
+
+            fbExp.textContent = quizState.activeQ.exp;
+            fbBox.classList.remove('hidden-panel');
+            document.getElementById('quizScoreText').textContent = quizState.score;
+            document.getElementById('quizCorrectText').textContent = quizState.correctCount;
+
+            document.getElementById('btnSubmitAnswer').classList.add('hidden-panel');
+            var nextBtn = document.getElementById('btnNextQuestion');
+            nextBtn.textContent = quizState.currentNum >= quizState.total ? '🏁 Lihat Hasil Akhir' : 'Soal Berikutnya →';
+            nextBtn.classList.remove('hidden-panel');
+        }
+
+        function nextAdaptiveQuestion() {
+            playTone('click');
+            if (quizState.currentNum >= quizState.total) {
+                finishAdaptiveQuiz();
+                return;
+            }
+            quizState.currentNum += 1;
+            loadCurrentQuestion();
+        }
+
+        function finishAdaptiveQuiz() {
+            launchConfetti();
+            document.getElementById('quizPlayArea').classList.add('hidden-panel');
+            document.getElementById('quizResultScreen').classList.remove('hidden-panel');
+
+            var isNewBest = false;
+            if (quizState.score > (currentStudent.highScore || 0)) {
+                currentStudent.highScore = quizState.score;
+                currentStudent.correctCount = quizState.correctCount;
+                currentStudent.maxLevel = Math.max(currentStudent.maxLevel || 1, quizState.maxLevel);
+                isNewBest = true;
+            }
+
+            var list = getAllRecords();
+            var idx = -1;
+            for (var i = 0; i < list.length; i++) {
+                if (list[i].id === currentStudent.id) { idx = i; break; }
+            }
+            if (idx !== -1) list[idx] = currentStudent;
+            else list.push(currentStudent);
+            saveAllRecords(list);
+            applyStudentToUI(currentStudent);
+
+            var badge = document.getElementById('newRecordBadge');
+            if (isNewBest) badge.classList.remove('hidden-panel');
+            else badge.classList.add('hidden-panel');
+
+            document.getElementById('finalScoreVal').textContent = quizState.score;
+            document.getElementById('finalPersonalBestVal').textContent = currentStudent.highScore;
+            document.getElementById('finalCorrectVal').textContent = quizState.correctCount + ' / 25';
+            document.getElementById('finalMaxLevelVal').textContent = 'Level ' + quizState.maxLevel;
+            speakFinalResult();
+        }
+
+        function speakFinalResult() {
+            speakText('Selamat ' + currentStudent.name + '! Kamu telah menyelesaikan 25 soal Matematika Kelas 6 SD dengan skor ' + quizState.score + ' poin dan benar ' + quizState.correctCount + ' soal.');
+        }
+
+        function restartAdaptiveQuiz() {
+            playTone('click');
+            quizState = {
+                total: 25,
+                currentNum: 1,
+                level: 1,
+                maxLevel: 1,
+                streakCorrect: 0,
+                score: 0,
+                correctCount: 0,
+                used: { 1: [], 2: [], 3: [] },
+                activeQ: null,
+                selectedIdx: null,
+                answered: false
+            };
+            document.getElementById('quizResultScreen').classList.add('hidden-panel');
+            document.getElementById('quizPlayArea').classList.remove('hidden-panel');
+            loadCurrentQuestion();
+        }
+
+        function launchConfetti() {
+            var colors = ['#facc15', '#34d399', '#38bdf8', '#fb7185', '#a78bfa'];
+            for (var i = 0; i < 24; i++) {
+                var el = document.createElement('div');
+                el.className = 'confetti-piece';
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.background = colors[i % colors.length];
+                el.style.animationDuration = (1.6 + Math.random() * 1.2) + 's';
+                document.body.appendChild(el);
+                setTimeout(function (node) {
+                    if (node && node.parentNode) node.parentNode.removeChild(node);
+                }, 2800, el);
+            }
+        }
+
+        /* -----------------------------------------------------------
+           7. PAPAN JUARA & NILAI TERTINGGI
+           ----------------------------------------------------------- */
+        function renderLeaderboard() {
+            var list = getAllRecords().slice().sort(function (a, b) {
+                return b.highScore - a.highScore || b.correctCount - a.correctCount;
+            });
+
+            var podium = document.getElementById('podiumContainer');
+            var tbody = document.getElementById('leaderboardTableBody');
+            if (!podium || !tbody) return;
+
+            var medals = ['👑 Juara 1', '🥈 Juara 2', '🥉 Juara 3'];
+            var podClass = ['podium-1', 'podium-2', 'podium-3'];
+            var pHtml = '';
+            for (var p = 0; p < Math.min(3, list.length); p++) {
+                var item = list[p];
+                pHtml += '<div class="podium-card ' + podClass[p] + '">' +
+                         '<div style="font-weight:900; font-size:0.9rem; margin-bottom:6px;">' + medals[p] + '</div>' +
+                         '<div style="width:58px; height:58px; margin:0 auto 6px auto;">' + getAvatarSvg(item.avatarId) + '</div>' +
+                         '<div style="font-weight:900; font-size:1.05rem; color:#1e1b4b;">' + item.name + '</div>' +
+                         '<div style="font-size:0.8rem; color:#475569; font-weight:700;">' + item.className + ' • Level ' + (item.maxLevel || 1) + '</div>' +
+                         '<div style="margin-top:8px; display:inline-block; background:#4f46e5; color:#fff; padding:4px 14px; border-radius:999px; font-weight:900;">' + item.highScore + ' Poin</div>' +
+                         '</div>';
+            }
+            podium.innerHTML = pHtml;
+
+            var rHtml = '';
+            for (var r = 0; r < Math.min(10, list.length); r++) {
+                var row = list[r];
+                var isMe = currentStudent && row.id === currentStudent.id;
+                rHtml += '<tr class="' + (isMe ? 'row-me' : '') + '">' +
+                         '<td>#' + (r + 1) + '</td>' +
+                         '<td>' + row.name + (isMe ? ' <strong>(Kamu)</strong>' : '') + '</td>' +
+                         '<td>' + row.className + '</td>' +
+                         '<td>Level ' + (row.maxLevel || 1) + '</td>' +
+                         '<td>' + (row.correctCount || 0) + '/25</td>' +
+                         '<td style="text-align:right; color:#4338ca; font-weight:900;">' + row.highScore + ' Poin</td>' +
+                         '</tr>';
+            }
+            tbody.innerHTML = rHtml;
+        }
+
+        function speakLeaderboardTop3() {
+            var list = getAllRecords().slice().sort(function (a, b) { return b.highScore - a.highScore; });
+            var msg = 'Papan Juara Nilai Tertinggi Matematika Kelas 6 SD. ';
+            for (var i = 0; i < Math.min(3, list.length); i++) {
+                msg += 'Juara ' + (i + 1) + ', ' + list[i].name + ' dari ' + list[i].className + ' dengan nilai ' + list[i].highScore + ' poin. ';
+            }
+            speakText(msg);
+        }
+
+        /* -----------------------------------------------------------
+           8. EFEK ANIMASI SAAT MENGGESER (SCROLL REVEAL + PARALLAX + TILT)
+           ----------------------------------------------------------- */
+        var scrollRevealObserver = null;
+
+        function initScrollMotionSystem() {
+            var scrollBar = document.getElementById('scrollProgressBar');
+            var sunEl = document.getElementById('parallaxSun');
+            var bubA = document.getElementById('parallaxBubbleA');
+            var bubB = document.getElementById('parallaxBubbleB');
+            var bubC = document.getElementById('parallaxBubbleC');
+
+            function onScrollUpdate() {
+                var scrollTop = window.pageYOffset || document.documentElement.scrollTop || 0;
+                var docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+                var pct = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
+                if (scrollBar) scrollBar.style.width = pct + '%';
+
+                if (sunEl) sunEl.style.transform = 'translate3d(0, ' + (scrollTop * 0.12) + 'px, 0) rotate(' + (scrollTop * 0.05) + 'deg)';
+                if (bubA) bubA.style.transform = 'translate3d(0, ' + (-scrollTop * 0.18) + 'px, 0)';
+                if (bubB) bubB.style.transform = 'translate3d(0, ' + (-scrollTop * 0.25) + 'px, 0)';
+                if (bubC) bubC.style.transform = 'translate3d(0, ' + (-scrollTop * 0.14) + 'px, 0)';
+            }
+
+            window.addEventListener('scroll', onScrollUpdate, { passive: true });
+            onScrollUpdate();
+
+            if ('IntersectionObserver' in window) {
+                scrollRevealObserver = new IntersectionObserver(function (entries) {
+                    for (var i = 0; i < entries.length; i++) {
+                        if (entries[i].isIntersecting) {
+                            entries[i].target.classList.add('is-visible');
+                        } else {
+                            entries[i].target.classList.remove('is-visible');
+                        }
+                    }
+                }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+            }
+
+            applyScrollRevealClasses();
+            bindInteractiveTiltCards();
+        }
+
+        function applyScrollRevealClasses() {
+            var styles = ['reveal-up', 'reveal-left', 'reveal-right', 'reveal-zoom'];
+            var targets = document.querySelectorAll('.game-card, .island-card, .hero-box, .main-header, .login-hero-banner, .login-card-inline, .podium-card, .sim-stage, .info-callout, .command-box');
+            for (var i = 0; i < targets.length; i++) {
+                var el = targets[i];
+                if (!el.classList.contains('reveal-on-scroll')) {
+                    el.classList.add('reveal-on-scroll');
+                    el.classList.add(styles[i % styles.length]);
+                }
+                if (scrollRevealObserver) {
+                    scrollRevealObserver.observe(el);
+                } else {
+                    el.classList.add('is-visible');
+                }
+            }
+        }
+
+        function bindInteractiveTiltCards() {
+            var cards = document.querySelectorAll('.island-card, .avatar-choice');
+            for (var i = 0; i < cards.length; i++) {
+                (function (card) {
+                    if (card.dataset.tiltBound === '1') return;
+                    card.dataset.tiltBound = '1';
+                    card.addEventListener('mousemove', function (e) {
+                        var rect = card.getBoundingClientRect();
+                        var rx = ((e.clientY - rect.top) / rect.height - 0.5) * -10;
+                        var ry = ((e.clientX - rect.left) / rect.width - 0.5) * 10;
+                        card.style.transform = 'perspective(600px) rotateX(' + rx.toFixed(1) + 'deg) rotateY(' + ry.toFixed(1) + 'deg) translateY(-4px)';
+                    });
+                    card.addEventListener('mouseleave', function () {
+                        card.style.transform = '';
+                    });
+                })(cards[i]);
+            }
+        }
+
+        /* -----------------------------------------------------------
+           9. INISIALISASI LANGSUNG SAAT HALAMAN DIMUAT
+           ----------------------------------------------------------- */
+        function initApp() {
+            try {
+                loadCreatorProfile();
+            } catch (e) {}
+
+            try {
+                updateLiveClock();
+                setInterval(updateLiveClock, 1000);
+            } catch (e) {}
+
+            try {
+                renderAvatarPicker();
+                var savedId = localStorage.getItem(STORAGE_ACTIVE_KEY);
+                var list = getAllRecords();
+                var restored = false;
+                if (savedId) {
+                    for (var i = 0; i < list.length; i++) {
+                        if (list[i].id === savedId) {
+                            currentStudent = list[i];
+                            selectedAvatarId = list[i].avatarId;
+                            restored = true;
+                            break;
+                        }
+                    }
+                }
+                renderAvatarPicker();
+                applyStudentToUI(currentStudent);
+                if (restored) {
+                    enterMainAppView();
+                }
+            } catch (e) {}
+
+            try {
+                selectModule(0);
+                loadCurrentQuestion();
+                startSimLoop();
+            } catch (e) {}
+
+            try {
+                initScrollMotionSystem();
+            } catch (e) {}
+
+            window.addEventListener('resize', resizeAndDrawSim);
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initApp);
+        } else {
+            initApp();
+        }
+    </script>
+</body>
+</html>
